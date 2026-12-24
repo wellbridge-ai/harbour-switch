@@ -1,0 +1,19 @@
+{
+  "version": "0.1.1",
+  "items": [
+    {
+      "type": "new",
+      "zh": "Harbour Switch：LLM Harbour 已内置为默认供应商，粘贴 lh_live_ 密钥即可切换 Claude Code、Codex、Gemini CLI",
+      "zh-TW": "Harbour Switch：LLM Harbour 已內置為預設供應商，貼上 lh_live_ 金鑰即可切換 Claude Code、Codex、Gemini CLI",
+      "en": "Harbour Switch: LLM Harbour is built in as the default provider — paste your lh_live_ key to switch Claude Code, Codex and Gemini CLI",
+      "ja": "Harbour Switch：LLM Harbour がデフォルトプロバイダーとして内蔵。lh_live_ キーを貼るだけで Claude Code、Codex、Gemini CLI を切り替え"
+    },
+    {
+      "type": "new",
+      "zh": "支持从 llmharbour.com 控制台一键导入（harbourswitch:// 深链接，导入前会确认）",
+      "zh-TW": "支援從 llmharbour.com 控制台一鍵匯入（harbourswitch:// 深連結，匯入前會確認）",
+      "en": "One-click import from the llmharbour.com console (harbourswitch:// deep link, confirmed in-app before anything is written)",
+      "ja": "llmharbour.com コンソールからワンクリックインポート（harbourswitch:// ディープリンク、書き込み前にアプリ内で確認）"
+    }
+  ]
+}

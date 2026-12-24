@@ -75,10 +75,10 @@ Builds are unsigned until code-signing certificates are configured.
 
 ## Pending before public release
 
-- [ ] Push to its own repo (private first) and run the release workflow
+- [x] Push to its own repo (private `wellbridge-ai/harbour-switch`) and run the release workflow
 - [ ] Code signing: Apple Developer ID + notarization, Windows certificate
 - [ ] Updater signing keypair + publish `latest.json` on llmharbour.com
-- [ ] macOS `.icns` regenerated from the Harbour icon (PNG/ICO already replaced)
+- [x] macOS `.icns` regenerated from the Harbour icon
 - [ ] Console button on llmharbour.com using the snippet above
 - [ ] Download section on llmharbour.com linking the installers
 - [ ] Live test: import a real `lh_live_` key, switch Claude Code + Codex, run a prompt
