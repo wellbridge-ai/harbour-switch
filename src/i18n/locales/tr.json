@@ -4190,7 +4190,7 @@
   "backgroundTask": {
     "updateCheckFailed": {
       "title": "Harbour Switch güncellemeleri denetlenemedi",
-      "description": "Harbour Switch başlangıçta yeni sürüm olup olmadığını dl.ccswitch.io'ya (yedek olarak github.com'a) sorar; bu sefer başarısız oldu: {{detail}}. Diğer özellikler etkilenmez; ağınız ya da güvenlik duvarınız bunu engelliyorsa yok sayabilirsiniz."
+      "description": "Harbour Switch başlangıçta yeni sürüm olup olmadığını llmharbour.com'ya (yedek olarak github.com'a) sorar; bu sefer başarısız oldu: {{detail}}. Diğer özellikler etkilenmez; ağınız ya da güvenlik duvarınız bunu engelliyorsa yok sayabilirsiniz."
     },
     "modelsDevSyncFailed": {
       "title": "Model fiyatları eşitlenemedi",

@@ -4277,7 +4277,7 @@
   "backgroundTask": {
     "updateCheckFailed": {
       "title": "Couldn't check for Harbour Switch updates",
-      "description": "At startup Harbour Switch contacts dl.ccswitch.io (with github.com as a fallback) to look for a new version, and this time it failed: {{detail}}. Nothing else is affected; if your network or firewall blocks it, you can ignore this."
+      "description": "At startup Harbour Switch contacts llmharbour.com (with github.com as a fallback) to look for a new version, and this time it failed: {{detail}}. Nothing else is affected; if your network or firewall blocks it, you can ignore this."
     },
     "modelsDevSyncFailed": {
       "title": "Couldn't sync model pricing",

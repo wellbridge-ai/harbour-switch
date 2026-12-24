@@ -4234,7 +4234,7 @@ pub fn handle_tray_menu_event(app: &tauri::AppHandle, event_id: &str) {
             });
         }
         "open_website" => {
-            if let Err(e) = crate::host_open::open_url(app, "https://ccswitch.io") {
+            if let Err(e) = crate::host_open::open_url(app, "https://llmharbour.com") {
                 log::error!("打开官方网站失败: {e}");
             }
         }

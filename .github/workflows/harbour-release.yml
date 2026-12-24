@@ -2,6 +2,9 @@ name: Harbour Switch Release
 
 # Builds Harbour Switch installers for Windows, macOS and Linux.
 # Unsigned until signing certificates are configured as repo secrets.
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -28,7 +31,7 @@ jobs:
         if: matrix.platform == 'ubuntu-24.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config curl wget file patchelf libssl-dev rpm xdg-utils libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev
 
       - uses: pnpm/action-setup@v4
         with:
@@ -53,8 +56,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "Harbour Switch ${{ github.ref_name }}"
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'harbour-v__VERSION__' }}
+          releaseName: "Harbour Switch ${{ github.ref_type == 'tag' && github.ref_name || 'v__VERSION__' }}"
           releaseBody: "Harbour Switch by LLM Harbour — switch Claude Code, Codex, Gemini CLI & more to LLM Harbour in one click."
           releaseDraft: true
           prerelease: false
