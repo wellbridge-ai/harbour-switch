@@ -1,3 +1,12 @@
+# Harbour Switch
+
+**Harbour Switch by [LLM Harbour](https://llmharbour.com)** — the LLM Harbour
+edition of CC Switch (MIT, by Jason Young). See [README_HARBOUR.md](README_HARBOUR.md)
+for what changed, the built-in LLM Harbour provider, and site wiring.
+The upstream README follows below for attribution and reference.
+
+---
+
 <div align="center">
 
 # CC Switch
