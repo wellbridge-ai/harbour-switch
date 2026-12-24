@@ -382,7 +382,7 @@ fn extend_mise_node_search_paths(paths: &mut IndexSet<std::path::PathBuf>, home:
 }
 /// fnm only puts Node on PATH through `fnm env`, which prepends a per-shell
 /// `%LOCALAPPDATA%\fnm_multishells\<id>` link to that shell's PATH. Nothing is
-/// written to the registry PATH, so a GUI-launched CC Switch sees neither node,
+/// written to the registry PATH, so a GUI-launched Harbour Switch sees neither node,
 /// npm nor the npm global CLIs (#8484, #6991). `<fnm dir>\aliases\default` is a
 /// stable link to the default Node installation; on Windows node.exe, npm.cmd
 /// and npm global commands live directly in that directory (no `bin`).
@@ -953,7 +953,7 @@ fn is_vscode_copilot_shim_launcher(tool: &str, path: &Path) -> bool {
             || std::fs::canonicalize(path).is_ok_and(|real| is_vscode_copilot_shim(tool, &real)))
 }
 
-/// Tern owns its managed OMP executable; it is not a standalone installation for CC Switch.
+/// Tern owns its managed OMP executable; it is not a standalone installation for Harbour Switch.
 /// The managed installer writes `<root>/manager.json` and places OMP under `<root>/bin`.
 /// Bundled OMP is recognized only inside a Tern app bundle, not a shared `bin`/`shims` folder.
 #[cfg(windows)]
@@ -3293,7 +3293,7 @@ impl CliLookupError {
         match self {
             Self::Missing => format!("{tool} is not installed"),
             Self::Disabled => {
-                format!("No enabled installation of {tool} is available in CC Switch")
+                format!("No enabled installation of {tool} is available in Harbour Switch")
             }
             Self::Unrunnable => format!("No installed CLI for {tool} could run"),
             Self::Ambiguous => {

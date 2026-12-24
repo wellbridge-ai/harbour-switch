@@ -164,7 +164,7 @@ export const settingsApi = {
     return await invoke("get_opencode_desktop_status");
   },
 
-  /** 开着网关、会压过 CC Switch 设置的 Antigravity 系统级配置的路径；没有则为 null */
+  /** 开着网关、会压过 Harbour Switch 设置的 Antigravity 系统级配置的路径；没有则为 null */
   async getAgyAdminGatewayPath(): Promise<string | null> {
     return await invoke("get_agy_admin_gateway_path");
   },

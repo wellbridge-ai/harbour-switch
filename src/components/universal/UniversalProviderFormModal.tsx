@@ -110,6 +110,7 @@ export function UniversalProviderFormModal({
         setCodexEnabled(preset.defaultApps.codex);
         setGeminiEnabled(preset.defaultApps.gemini);
         setModels(deepClone(preset.defaultModels));
+        if (preset.defaultBaseUrl) setBaseUrl(preset.defaultBaseUrl);
       }
     },
     [isEditMode],

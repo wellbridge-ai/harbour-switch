@@ -24,10 +24,10 @@
     },
     {
       "type": "fix",
-      "zh": "删除聚合里的 Antigravity 供应商不再让 CC Switch 卡死",
-      "zh-TW": "刪除聚合裡的 Antigravity 供應商不再讓 CC Switch 卡死",
-      "en": "Deleting an aggregated Antigravity provider no longer freezes CC Switch",
-      "ja": "集約中の Antigravity プロバイダーを削除しても CC Switch が固まらないように"
+      "zh": "删除聚合里的 Antigravity 供应商不再让 Harbour Switch 卡死",
+      "zh-TW": "刪除聚合裡的 Antigravity 供應商不再讓 Harbour Switch 卡死",
+      "en": "Deleting an aggregated Antigravity provider no longer freezes Harbour Switch",
+      "ja": "集約中の Antigravity プロバイダーを削除しても Harbour Switch が固まらないように"
     }
   ]
 }

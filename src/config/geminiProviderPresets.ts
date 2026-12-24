@@ -46,6 +46,25 @@ export interface GeminiProviderPreset extends PresetFamilyFields {
 
 export const geminiProviderPresets: GeminiProviderPreset[] = [
   {
+    // Harbour Switch built-in default: LLM Harbour via OpenAI chat format.
+    name: "LLM Harbour",
+    websiteUrl: "https://llmharbour.com",
+    apiKeyUrl: "https://llmharbour.com/console",
+    settingsConfig: {
+      env: {
+        GOOGLE_GEMINI_BASE_URL: "https://api.llmharbour.com/v1",
+        GEMINI_API_KEY: "",
+        GEMINI_MODEL: "google/gemini-3.8-flash",
+      },
+    },
+    baseURL: "https://api.llmharbour.com/v1",
+    model: "google/gemini-3.8-flash",
+    apiFormat: "openai_chat",
+    description: "LLM Harbour — one endpoint, one API key, one balance",
+    category: "aggregator",
+    icon: "llmharbour",
+  },
+  {
     name: "Google Official",
     websiteUrl: "https://ai.google.dev/",
     apiKeyUrl: "https://aistudio.google.com/apikey",

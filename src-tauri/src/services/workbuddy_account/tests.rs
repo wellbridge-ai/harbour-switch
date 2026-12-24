@@ -4,7 +4,7 @@ use serde_json::json;
 
 use super::*;
 
-/// 全部落在临时目录里：CC Switch 数据目录、假的 auth 目录、假的国内版与国际版数据目录。
+/// 全部落在临时目录里：Harbour Switch 数据目录、假的 auth 目录、假的国内版与国际版数据目录。
 struct Fixture {
     _dir: tempfile::TempDir,
     data_dir: PathBuf,
@@ -320,7 +320,7 @@ fn detects_workbuddy_processes_but_not_look_alikes() {
     ));
     assert!(is_workbuddy_process("/opt/WorkBuddy/workbuddy"));
     assert!(!is_workbuddy_process(
-        "/tmp/target/bundle/macos/CC Switch Dev WorkBuddy.app/Contents/MacOS/cc-switch"
+        "/tmp/target/bundle/macos/Harbour Switch Dev WorkBuddy.app/Contents/MacOS/cc-switch"
     ));
     assert!(!is_workbuddy_process(
         "/Applications/CodeBuddy.app/Contents/MacOS/Electron"
@@ -2182,7 +2182,7 @@ fn uninstalled_edition_ignores_leftover_credentials_after_account_removal() {
         }))
     };
 
-    // 先前登录并收录，随后在 CC Switch 中移除账号
+    // 先前登录并收录，随后在 Harbour Switch 中移除账号
     fx.sign_in("u-1", 0);
     fx.write_profile("u-1", "Alice", "pro");
     manager

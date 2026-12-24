@@ -6,7 +6,7 @@ use std::collections::HashMap;
 #[derive(Debug, Default)]
 pub(crate) struct RequestInfo {
     pub model: Option<String>,
-    /// The `config.toml` provider key, which is also the CC Switch provider id. Taken from
+    /// The `config.toml` provider key, which is also the Harbour Switch provider id. Taken from
     /// `modelAlias` (`<key>/<model>`): the `provider` fields only name the wire protocol.
     pub provider: Option<String>,
     /// `thinkingEffort` of the final `llm.request` attempt for this step.

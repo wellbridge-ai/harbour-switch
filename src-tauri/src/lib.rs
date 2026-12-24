@@ -328,9 +328,19 @@ fn handle_deeplink_url(
     focus_main_window: bool,
     source: &str,
 ) -> bool {
-    if !url_str.starts_with("ccswitch://") {
+    // Harbour Switch schemes; ccswitch:// kept for import compatibility.
+    let normalized;
+    let url_str = if let Some(rest) = url_str
+        .strip_prefix("harbourswitch://")
+        .or_else(|| url_str.strip_prefix("llmharbour://"))
+    {
+        normalized = format!("ccswitch://{rest}");
+        normalized.as_str()
+    } else if url_str.starts_with("ccswitch://") {
+        url_str
+    } else {
         return false;
-    }
+    };
 
     log::info!(
         "✓ Deep link URL detected from {source}: {}",
@@ -653,7 +663,7 @@ pub fn run() {
 
                 // 用户配置存在数据库中，数据库尚未打开时使用保守的 Info 级别。
                 log::set_max_level(log::LevelFilter::Info);
-                log::info!("=== CC Switch v{} started ===", env!("CARGO_PKG_VERSION"));
+                log::info!("=== Harbour Switch v{} started ===", env!("CARGO_PKG_VERSION"));
             }
 
             #[cfg(unix)]
@@ -890,7 +900,7 @@ pub fn run() {
             // 落成 "default" provider 设为 current，再追加官方预设（is_current=false）。
             // 降级回旧版时，旧版的回填和整份写入仍靠这一行保住用户原来的 live 配置。
             //
-            // 捕获首次运行快照：所有全新装用户都会看到欢迎弹窗介绍 CC Switch 的工作方式。
+            // 捕获首次运行快照：所有全新装用户都会看到欢迎弹窗介绍 Harbour Switch 的工作方式。
             // 读失败时默认不弹，宁可漏弹也不要因为故障打扰用户。
             let first_run_already_confirmed = crate::settings::get_settings()
                 .first_run_notice_confirmed
@@ -1217,12 +1227,12 @@ pub fn run() {
                 #[cfg(target_os = "linux")]
                 {
                     // Use Tauri's path API: on Linux data_dir() is $XDG_DATA_HOME or ~/.local/share
-                    // tauri-plugin-deep-link writes to: ~/.local/share/applications/cc-switch-handler.desktop
+                    // tauri-plugin-deep-link writes to: ~/.local/share/applications/harbour-switch-handler.desktop
                     // Only register if .desktop file doesn't exist to avoid overwriting user customizations
                     let should_register = app
                         .path()
                         .data_dir()
-                        .map(|d| !d.join("applications/cc-switch-handler.desktop").exists())
+                        .map(|d| !d.join("applications/harbour-switch-handler.desktop").exists())
                         .unwrap_or(true);
 
                     if should_register {
@@ -1394,7 +1404,7 @@ pub fn run() {
                     crate::config::get_app_config_dir(),
                 ));
                 app.manage(commands::CodebuddyAccountState(manager.clone()));
-                // 上次退出时终端登录还没登完：删掉 CC Switch 写的登出标记，恢复原来的登录
+                // 上次退出时终端登录还没登完：删掉 Harbour Switch 写的登出标记，恢复原来的登录
                 tauri::async_runtime::spawn(async move {
                     match manager.recover_stale_marker().await {
                         Ok(true) => log::info!("[CodebuddyAccount] 已恢复上次未完成登录前的登录"),
@@ -1414,7 +1424,7 @@ pub fn run() {
                 std::thread::spawn(move || {
                     // 上次切换登录时崩溃、断电：先补完（配置操作在前面已补完，指针已落定）
                     crate::services::provider::claude_official::recover_login_switch(&db);
-                    // 默认目录的设置、MCP 可能在 CC Switch 没运行时改过
+                    // 默认目录的设置、MCP 可能在 Harbour Switch 没运行时改过
                     crate::services::claude_account::sync_all_shared(&data_dir)
                 });
             }
@@ -2184,7 +2194,7 @@ pub fn run() {
 /// 应用退出前的清理工作
 ///
 /// 把接上代理的客户端都指回直连（模式和代理路由保留，下次启动再接上），再停止代理。
-/// 客户端不能一直指着代理：开机自启默认关闭，CC Switch 一关客户端就连不上了。
+/// 客户端不能一直指着代理：开机自启默认关闭，Harbour Switch 一关客户端就连不上了。
 pub async fn cleanup_before_exit(app_handle: &tauri::AppHandle) {
     // 「添加账号」登到一半就退出：写回被临时清空的 agy 登录
     if let Some(agy) = app_handle.try_state::<commands::AgyAccountState>() {
@@ -2382,7 +2392,7 @@ fn show_migration_error_dialog(app: &tauri::AppHandle, error: &str) -> bool {
         format!(
             "从旧版本迁移配置时发生错误：\n\n{error}\n\n\
             您的数据尚未丢失，旧配置文件仍然保留。\n\
-            建议回退到旧版本 CC Switch 以保护数据。\n\n\
+            建议回退到旧版本 Harbour Switch 以保护数据。\n\n\
             点击「重试」重新尝试迁移\n\
             点击「退出」关闭程序（可回退版本后重新打开）"
         )
@@ -2390,7 +2400,7 @@ fn show_migration_error_dialog(app: &tauri::AppHandle, error: &str) -> bool {
         format!(
             "An error occurred while migrating configuration:\n\n{error}\n\n\
             Your data is NOT lost - the old config file is still preserved.\n\
-            Consider rolling back to an older CC Switch version.\n\n\
+            Consider rolling back to an older Harbour Switch version.\n\n\
             Click 'Retry' to attempt migration again\n\
             Click 'Exit' to close the program"
         )
@@ -2455,7 +2465,7 @@ fn show_database_init_error_dialog(
             Common causes include: newer database version, corrupted file, permission issues, or low disk space.\n\n\
             Suggestions:\n\
             1) Back up the entire config directory (including cc-switch.db)\n\
-            2) If you see “database version is newer”, please upgrade CC Switch\n\
+            2) If you see “database version is newer”, please upgrade Harbour Switch\n\
             3) If this happened right after upgrading, consider rolling back to export/backup then upgrade again\n\n\
             Click 'Retry' to attempt initialization again\n\
             Click 'Exit' to close the program",
@@ -2870,9 +2880,9 @@ mod tests {
 
         assert_eq!(
             macos_app_bundle_from_binary(Path::new(
-                "/Applications/CC Switch.app/Contents/MacOS/cc-switch"
+                "/Applications/Harbour Switch.app/Contents/MacOS/cc-switch"
             )),
-            Some(PathBuf::from("/Applications/CC Switch.app"))
+            Some(PathBuf::from("/Applications/Harbour Switch.app"))
         );
         assert_eq!(
             macos_app_bundle_from_binary(Path::new("/repo/src-tauri/target/debug/cc-switch")),
@@ -2914,7 +2924,7 @@ mod tests {
         let mut waiter = build_macos_relaunch_command(
             old_pid,
             &opener,
-            Path::new("/Applications/CC Switch.app"),
+            Path::new("/Applications/Harbour Switch.app"),
             Path::new("/usr/bin/false"),
             &args,
         )
@@ -2931,7 +2941,7 @@ mod tests {
         assert!(waiter.wait().unwrap().success());
         assert_eq!(
             std::fs::read_to_string(&record).unwrap(),
-            "exited\n-n\n/Applications/CC Switch.app\n--args\n--flag\ntwo words\n"
+            "exited\n-n\n/Applications/Harbour Switch.app\n--args\n--flag\ntwo words\n"
         );
     }
 }

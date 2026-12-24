@@ -85,7 +85,7 @@ const agyDeleteBlocked = (session: SessionMeta) =>
   !session.sourcePath ||
   !/[\\/]antigravity-cli[\\/]brain[\\/]/.test(session.sourcePath);
 
-/** 不能在 CC Switch 里删除时，提示去哪里删的文案 key。 */
+/** 不能在 Harbour Switch 里删除时，提示去哪里删的文案 key。 */
 export const nativeDeleteHintKey = (
   session: SessionMeta,
 ): string | undefined => {

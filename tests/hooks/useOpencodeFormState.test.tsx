@@ -102,7 +102,7 @@ describe("useOpencodeFormState", () => {
       options: {
         headers: {
           "HTTP-Referer": "https://cc-switch.app",
-          "X-Title": "CC Switch",
+          "X-Title": "Harbour Switch",
         },
       },
       models: {},
@@ -110,7 +110,7 @@ describe("useOpencodeFormState", () => {
 
     expect(result.current.opencodeHeaders).toEqual({
       "HTTP-Referer": "https://cc-switch.app",
-      "X-Title": "CC Switch",
+      "X-Title": "Harbour Switch",
     });
   });
 
@@ -123,12 +123,12 @@ describe("useOpencodeFormState", () => {
 
     act(() => {
       result.current.handleOpencodeHeadersChange({
-        "X-Title": "CC Switch",
+        "X-Title": "Harbour Switch",
       });
     });
 
     expect(JSON.parse(getSettingsConfig()).options.headers).toEqual({
-      "X-Title": "CC Switch",
+      "X-Title": "Harbour Switch",
     });
   });
 
@@ -137,7 +137,7 @@ describe("useOpencodeFormState", () => {
       npm: "@ai-sdk/openai-compatible",
       options: {
         headers: {
-          "X-Title": "CC Switch",
+          "X-Title": "Harbour Switch",
         },
       },
       models: {},

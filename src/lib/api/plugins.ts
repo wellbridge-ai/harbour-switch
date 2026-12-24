@@ -78,13 +78,13 @@ export const PLUGIN_APP_FEATURES: Record<PluginApp, PluginAppFeatures> = {
 /** 工具没装时后端返回的错误码。 */
 export const PLUGIN_CLI_NOT_INSTALLED = "PLUGIN_CLI_NOT_INSTALLED";
 
-/** Claude Code 要用户在终端里亲自确认市场声明的命令时后端返回的错误码（CC Switch 不代为同意）。 */
+/** Claude Code 要用户在终端里亲自确认市场声明的命令时后端返回的错误码（Harbour Switch 不代为同意）。 */
 export const PLUGIN_NEEDS_TERMINAL_CONFIRM = "PLUGIN_NEEDS_TERMINAL_CONFIRM";
 
-/** 插件装在 CC Switch 无法原地更新的位置（Antigravity 旧版的数字目录）时后端返回的错误码。 */
+/** 插件装在 Harbour Switch 无法原地更新的位置（Antigravity 旧版的数字目录）时后端返回的错误码。 */
 export const PLUGIN_UPDATE_NEEDS_REINSTALL = "PLUGIN_UPDATE_NEEDS_REINSTALL";
 
-/** 插件不是从市场装的（Antigravity 里从 GitHub 地址、本地目录装的或从其它工具导入的），CC Switch 查不了上游版本时后端返回的错误码。 */
+/** 插件不是从市场装的（Antigravity 里从 GitHub 地址、本地目录装的或从其它工具导入的），Harbour Switch 查不了上游版本时后端返回的错误码。 */
 export const PLUGIN_UPDATE_UNSUPPORTED_SOURCE =
   "PLUGIN_UPDATE_UNSUPPORTED_SOURCE";
 
@@ -126,7 +126,7 @@ export interface PluginEntry {
   scope?: string | null;
   /** Claude Code 项目 / 本地范围安装所属的项目目录 */
   projectPath?: string | null;
-  /** CC Switch 能否启停（Claude Code 只管 user 范围） */
+  /** Harbour Switch 能否启停（Claude Code 只管 user 范围） */
   manageable: boolean;
   /** 能否卸载、更新（OpenClaw 自带的插件只能开关）；旧缓存里没有这个字段时按 manageable 算 */
   removable?: boolean;

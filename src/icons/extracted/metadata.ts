@@ -2,6 +2,14 @@
 import { IconMetadata } from "@/types/icon";
 
 export const iconMetadata: Record<string, IconMetadata> = {
+  llmharbour: {
+    name: "llmharbour",
+    displayName: "LLM Harbour",
+    category: "ai-provider",
+    shape: "tile",
+    keywords: ["llm harbour", "harbour", "gateway", "aggregator"],
+    defaultColor: "currentColor",
+  },
   tokenplus: {
     name: "tokenplus",
     displayName: "TokenPlus",

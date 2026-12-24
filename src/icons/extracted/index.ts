@@ -1,4 +1,5 @@
 import _tokenplus from "./tokenplus.png";
+import _llmharbour from "./llmharbour.png";
 // Hand-curated icon index with optimized SVG content and custom name mappings.
 // Update entries deliberately; automatic regeneration is intentionally unsupported.
 
@@ -211,6 +212,7 @@ export const iconUrls: Record<string, string> = {
   runapi: _runapi,
   runtoken: _runtoken,
   tokenplus: _tokenplus,
+  llmharbour: _llmharbour,
   tokenflux: _tokenflux,
   shengsuanyun: _shengsuanyun,
   soruxgpt: _soruxgpt,

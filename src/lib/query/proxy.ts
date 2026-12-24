@@ -106,7 +106,7 @@ function isStackWriteError(error: unknown): error is ProxyStackWriteError {
 /**
  * 把一家加入或移出 Stack 模型。Claude Code 运行中就会读到改过的 settings.json；Codex、
  * Claude Desktop、Antigravity 只在启动时读配置或模型目录，成功后提示重启。失败分两种：
- * 什么都没改（弹后端的错误），已部分写入（下次操作或重启 CC Switch 时补完）。两种都按
+ * 什么都没改（弹后端的错误），已部分写入（下次操作或重启 Harbour Switch 时补完）。两种都按
  * 后端的状态重新显示，不在前端假设名单不变。
  */
 export function useSetProxyStackMember() {
@@ -182,7 +182,7 @@ export function useSetProxyStackMember() {
 /**
  * 保存 Claude Code 聚合的四档模型绑定（一次提交；缺的档跟随当前默认供应商）。
  * Claude Code 运行中就会读到改过的 settings.json，立即生效。失败和增删 Stack 模型一样
- * 分两种：什么都没改（弹后端的错误），已部分写入（下次操作或重启 CC Switch 时补完）。
+ * 分两种：什么都没改（弹后端的错误），已部分写入（下次操作或重启 Harbour Switch 时补完）。
  */
 export function useSetProxyStackRoleBindings() {
   const queryClient = useQueryClient();
@@ -238,7 +238,7 @@ export function useSetProxyStackRoleBindings() {
 }
 
 /**
- * Codex 聚合的模型被路由供应商自己的模型目录挡住（routeOwnsCatalog）时，改用 CC Switch
+ * Codex 聚合的模型被路由供应商自己的模型目录挡住（routeOwnsCatalog）时，改用 Harbour Switch
  * 生成的目录。客户端只在启动时读模型目录，成功后提示重启；还剩别的提示照样弹出。
  */
 export function useAdoptCodexStackCatalog() {

@@ -26,6 +26,8 @@ export interface UniversalProviderPreset {
   defaultModels: UniversalProviderModels;
   /** 网站链接 */
   websiteUrl?: string;
+  /** 预填的网关地址（Harbour Switch 内置预设用） */
+  defaultBaseUrl?: string;
   /** 图标名称 */
   icon?: string;
   /** 图标颜色 */
@@ -62,6 +64,36 @@ const NEWAPI_DEFAULT_MODELS: UniversalProviderModels = {
  * 统一供应商预设列表
  */
 export const universalProviderPresets: UniversalProviderPreset[] = [
+  {
+    // Harbour Switch built-in default gateway.
+    name: "LLM Harbour",
+    providerType: "llmharbour",
+    defaultApps: {
+      claude: true,
+      codex: true,
+      gemini: true,
+    },
+    defaultModels: {
+      claude: {
+        model: "openai/gpt-6.3-astra",
+        haikuModel: "anthropic/claude-haiku-5-5",
+        sonnetModel: "anthropic/claude-sonnet-5-5",
+        opusModel: "anthropic/claude-opus-5-5",
+      },
+      codex: {
+        model: "openai/gpt-6.3-astra",
+        reasoningEffort: "high",
+      },
+      gemini: {
+        model: "google/gemini-3.8-flash",
+      },
+    },
+    websiteUrl: "https://llmharbour.com",
+    defaultBaseUrl: "https://api.llmharbour.com",
+    icon: "llmharbour",
+    description:
+      "LLM Harbour — one endpoint (api.llmharbour.com), one API key, one balance for every model",
+  },
   {
     name: "NewAPI",
     providerType: "newapi",

@@ -9,7 +9,7 @@
 //! 2. 本机 Codex 自带的列表（`codex debug models --bundled`）：和账号无关，可能缺账号专属
 //!    的模型。
 //!
-//! 不用 `~/.codex/models_cache.json` 里的模型：它是哪个账号写的，CC Switch 证明不了。只取
+//! 不用 `~/.codex/models_cache.json` 里的模型：它是哪个账号写的，Harbour Switch 证明不了。只取
 //! 它记下的 `client_version`，当作「最近跑过的 Codex 是哪个版本」。
 //!
 //! 服务端按 `client_version` 裁剪列表（报旧了拉不到新模型，GPT-6.2 就是），版本取本机在用的
@@ -17,7 +17,7 @@
 //! 都不是 `list`）就不算合格：照写的话官方模型全被藏起来，选择器里只剩第三方的（#8014）。
 //!
 //! 凭据取自操作之后 Codex 实际会用的登录（目标登录，见 `codex_direct`）。托管账号的
-//! token 归 CC Switch 管，照常取；其余登录只读、绝不刷新：refresh token 会轮换，CC Switch
+//! token 归 Harbour Switch 管，照常取；其余登录只读、绝不刷新：refresh token 会轮换，Harbour Switch
 //! 刷新了，Codex 手里那份就作废，用户会被登出。token 过期时不联网：同一身份、同一版本
 //! 缓存过的列表照用（能不能用只看身份和版本，见下），没有才退回自带列表，等 Codex 自己
 //! 刷新；token 被拒时同样退回自带列表。
@@ -410,7 +410,7 @@ fn fetch_models(login: &OfficialLogin, version: &str, etag: Option<&str>) -> Fet
 /// 缓存里一个身份的条目。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 struct Entry {
-    /// Unix 秒：只按数据本身的年龄判断新旧，和 CC Switch 运行了多久无关。
+    /// Unix 秒：只按数据本身的年龄判断新旧，和 Harbour Switch 运行了多久无关。
     fetched_at: u64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     etag: Option<String>,
@@ -809,8 +809,8 @@ pub(crate) fn catch_up_after_fallback(login: &OfficialLogin) {
     }
 }
 
-/// 重读本机 Codex 自带的列表，和 CC Switch 正在用的不同就记下客户端落后。没有文件用得到它
-/// （还没读过，客户端也不读 CC Switch 的目录）时不跑 Codex；没读到时保留原来的。
+/// 重读本机 Codex 自带的列表，和 Harbour Switch 正在用的不同就记下客户端落后。没有文件用得到它
+/// （还没读过，客户端也不读 Harbour Switch 的目录）时不跑 Codex；没读到时保留原来的。
 pub(crate) async fn reload_bundled() {
     let loaded = codex_bundled_models_loaded();
     let rows = super::codex_direct::off_runtime(move || {
@@ -833,7 +833,7 @@ pub(crate) async fn reload_bundled() {
     }
 }
 
-/// 刚在应用页升级了 Codex：后台重读自带列表，变了就补写目录。后台检查还没开始时（CC Switch
+/// 刚在应用页升级了 Codex：后台重读自带列表，变了就补写目录。后台检查还没开始时（Harbour Switch
 /// 正在启动）不做，启动后本来就要读一次。
 pub(crate) fn recheck_bundled_after_upgrade() {
     let Some(state) = state_slot().get().cloned() else {
@@ -859,7 +859,7 @@ fn state_slot() -> &'static OnceLock<crate::store::AppState> {
     &SLOT
 }
 
-/// 刷新存进了变化的列表，客户端文件还没按它重写成功。只记在进程里：CC Switch 重启时
+/// 刷新存进了变化的列表，客户端文件还没按它重写成功。只记在进程里：Harbour Switch 重启时
 /// 接上会强制重写，用的就是新缓存。
 static CLIENT_BEHIND: AtomicBool = AtomicBool::new(false);
 
@@ -874,7 +874,7 @@ pub(crate) fn take_client_behind() -> bool {
 }
 
 /// 列表变了：按新列表重算契约，变了就重写目录（用户重启 Codex 后看到新模型）。后台检查
-/// 还没开始时（CC Switch 正在启动）先不写，标记留给第一次检查。
+/// 还没开始时（Harbour Switch 正在启动）先不写，标记留给第一次检查。
 pub(crate) fn after_refresh() {
     let Some(state) = state_slot().get().cloned() else {
         return;
@@ -884,11 +884,11 @@ pub(crate) fn after_refresh() {
     });
 }
 
-/// CC Switch 启动时开始后台检查：先查一次，之后每 15 分钟一次。不是「每 1 小时」的
+/// Harbour Switch 启动时开始后台检查：先查一次，之后每 15 分钟一次。不是「每 1 小时」的
 /// 定时器：从进程启动开始计时的话，每次只运行几小时的用户永远等不到刷新。
 pub(crate) fn start_background_checks(state: crate::store::AppState) {
     let _ = state_slot().set(state.clone());
-    // 直连启动时不写客户端文件，CC Switch 没开的时候 Codex 可能升级过：第一次检查对一遍目录。
+    // 直连启动时不写客户端文件，Harbour Switch 没开的时候 Codex 可能升级过：第一次检查对一遍目录。
     // 代理模式不用，启动接上时刚重写过。
     if !crate::mode::current::is_proxy(&crate::app_config::AppType::Codex) {
         mark_client_behind();
@@ -1253,7 +1253,7 @@ mod tests {
             slugs(&rows_for_switch(&Ok(login.clone()))),
             vec!["cached", "new-model"]
         );
-        // 后台检查还没开始（CC Switch 正在启动）时刷新完了：不重写，标记留给第一次检查。
+        // 后台检查还没开始（Harbour Switch 正在启动）时刷新完了：不重写，标记留给第一次检查。
         for _ in 0..50 {
             if CLIENT_BEHIND.load(Ordering::SeqCst) {
                 break;

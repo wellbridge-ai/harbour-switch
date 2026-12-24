@@ -542,7 +542,7 @@ fn key_profile_patch() -> JsonPatch {
 }
 
 /// 撤掉 #8268 测试版写进真实 `settings.json` 的 `modelProvider`，模型和其余键不动。
-/// 这是 CC Switch 对真实 `settings.json` 唯一的写入。
+/// 这是 Harbour Switch 对真实 `settings.json` 唯一的写入。
 pub(crate) fn release_model_provider(
     db: &crate::database::Database,
 ) -> Result<crate::mode::operation::OperationReport, AppError> {
@@ -992,7 +992,7 @@ fn resolve_real_agy_with_miss_bypass(
     dirs.extend(system_dirs.iter().cloned());
     let names: &[&str] = if cfg!(windows) {
         // 只认真正的二进制：`agy.cmd`/`agy` 是启动器脚本（npm 式 shim），CLI 卸载后残留的
-        // 脚本会把客户端文件重新下载回来，既不能当成 agy 还装着，更不能由 CC Switch 拉起。
+        // 脚本会把客户端文件重新下载回来，既不能当成 agy 还装着，更不能由 Harbour Switch 拉起。
         &["agy.exe"]
     } else {
         &["agy"]

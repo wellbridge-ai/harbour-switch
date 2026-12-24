@@ -457,7 +457,7 @@ describe("OpenCodeFormFields", () => {
       { id: "old-model", ownedBy: null },
     ]);
     const { props, rerender } = renderOpenCodeForm({
-      headers: { "X-Title": "CC Switch" },
+      headers: { "X-Title": "Harbour Switch" },
     });
     fireEvent.click(screen.getByRole("button", { name: FETCH }));
     const dialog = await screen.findByRole("dialog");
@@ -565,7 +565,7 @@ describe("OpenCodeFormFields", () => {
     renderOpenCodeForm({
       headers: {
         "HTTP-Referer": "https://cc-switch.app",
-        "X-Title": "CC Switch",
+        "X-Title": "Harbour Switch",
       },
     });
 
@@ -574,17 +574,17 @@ describe("OpenCodeFormFields", () => {
       screen.getByDisplayValue("https://cc-switch.app"),
     ).toBeInTheDocument();
     expect(screen.getByDisplayValue("X-Title")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("CC Switch")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Harbour Switch")).toBeInTheDocument();
   });
 
   it("updates provider headers", () => {
     const onHeadersChange = vi.fn();
     renderOpenCodeForm({
-      headers: { "X-Title": "CC Switch" },
+      headers: { "X-Title": "Harbour Switch" },
       onHeadersChange,
     });
 
-    fireEvent.change(screen.getByDisplayValue("CC Switch"), {
+    fireEvent.change(screen.getByDisplayValue("Harbour Switch"), {
       target: { value: "OpenCode" },
     });
 
@@ -615,7 +615,7 @@ describe("OpenCodeFormFields", () => {
   it("removes provider headers", () => {
     const onHeadersChange = vi.fn();
     renderOpenCodeForm({
-      headers: { "X-Title": "CC Switch" },
+      headers: { "X-Title": "Harbour Switch" },
       onHeadersChange,
     });
 
@@ -642,7 +642,7 @@ describe("OpenCodeFormFields", () => {
   it("restores an existing header name when it is cleared", () => {
     const onHeadersChange = vi.fn();
     renderOpenCodeForm({
-      headers: { "X-Title": "CC Switch" },
+      headers: { "X-Title": "Harbour Switch" },
       onHeadersChange,
     });
 

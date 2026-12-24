@@ -534,7 +534,7 @@ pub fn write_text_file_private(path: &Path, data: &str) -> Result<(), AppError> 
     atomic_write_private(path, data.as_bytes())
 }
 
-/// 读 CC Switch 自己的 JSON 数据文件（账号表这类）。没有文件时是默认值；读不了或
+/// 读 Harbour Switch 自己的 JSON 数据文件（账号表这类）。没有文件时是默认值；读不了或
 /// 解析不了时先把它改名成 `<文件名>.unreadable-<毫秒时间戳>` 留着，再按默认值继续——
 /// 否则下一次保存会用空表把里面的数据整份覆盖掉。
 pub(crate) fn load_json_or_set_aside<T: serde::de::DeserializeOwned + Default>(

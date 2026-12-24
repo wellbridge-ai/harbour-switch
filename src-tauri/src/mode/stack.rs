@@ -393,7 +393,7 @@ pub mod agy_unpublished {
     pub const CANNOT_ROUTE: &str = "cannotRoute";
     /// 协议和默认那家不同：agy 一个网关只讲一种协议，代理不转格式。
     pub const WIRE_PROTOCOL: &str = "wireProtocol";
-    /// 没在模型里列出模型：成员的模型要写进选择器，列表只能由 CC Switch 给。
+    /// 没在模型里列出模型：成员的模型要写进选择器，列表只能由 Harbour Switch 给。
     pub const NO_MODELS: &str = "noModels";
 }
 
@@ -923,7 +923,7 @@ pub enum StackMiss {
     Unknown,
     /// 这家已经从 Stack 名单移除。
     Removed,
-    /// 这家已经从 CC Switch 删除。
+    /// 这家已经从 Harbour Switch 删除。
     Deleted,
     /// Antigravity：仍在名单里，但这家现在只能直连。
     CannotRoute,
@@ -939,10 +939,10 @@ impl StackMiss {
                 "聚合的模型 {model} 只能在聚合模式下使用，当前没有开启聚合模式，请在模型列表里重新选择 (Aggregated model {model} only works in Stack mode, which is off; pick a model from the model list again)"
             ),
             Self::Unknown => format!(
-                "聚合的模型 {model} 在 CC Switch 里不存在，请在模型列表里重新选择 (Aggregated model {model} is unknown to CC Switch; pick a model from the model list again)"
+                "聚合的模型 {model} 在 Harbour Switch 里不存在，请在模型列表里重新选择 (Aggregated model {model} is unknown to Harbour Switch; pick a model from the model list again)"
             ),
             Self::Removed => format!(
-                "聚合的模型 {model} 已从 CC Switch 移除，请在模型列表里重新选择 (Aggregated model {model} was removed from CC Switch; pick a model from the model list again)"
+                "聚合的模型 {model} 已从 Harbour Switch 移除，请在模型列表里重新选择 (Aggregated model {model} was removed from Harbour Switch; pick a model from the model list again)"
             ),
             Self::Deleted => format!(
                 "聚合的模型 {model} 对应的供应商已删除，请在模型列表里重新选择 (The provider of aggregated model {model} was deleted; pick a model from the model list again)"

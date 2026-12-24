@@ -176,7 +176,7 @@ pub async fn acknowledge_codex_stale_clients() -> Result<(), String> {
 }
 
 /// Stack 模型：把一家加入或移出名单（`enabled` 是目标值）。成功时返回客户端看不到或看不全
-/// Stack 模型的提示；失败时 `partial` 为真表示已部分写入，下次操作或重启 CC Switch 时补完。
+/// Stack 模型的提示；失败时 `partial` 为真表示已部分写入，下次操作或重启 Harbour Switch 时补完。
 #[tauri::command]
 pub async fn set_proxy_stack_member(
     app_handle: tauri::AppHandle,
@@ -207,7 +207,7 @@ pub async fn set_proxy_stack_role_bindings(
     crate::mode::controller::set_stack_role_bindings(state.inner(), &app, bindings).await
 }
 
-/// Codex 聚合的模型被别的模型目录挡住时，改用 CC Switch 生成的目录（去掉指向别的文件的
+/// Codex 聚合的模型被别的模型目录挡住时，改用 Harbour Switch 生成的目录（去掉指向别的文件的
 /// `model_catalog_json`）。返回之后还剩的提示。
 #[tauri::command]
 pub async fn adopt_codex_stack_catalog(

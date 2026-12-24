@@ -1519,7 +1519,7 @@ fn remove_opencode_provider_from_live(provider_id: &str) -> Result<(), AppError>
 /// Import all providers from OpenCode live config to database
 ///
 /// This imports existing providers from ~/.config/opencode/opencode.json
-/// into the CC Switch database. Each provider found will be added to the
+/// into the Harbour Switch database. Each provider found will be added to the
 /// database with is_current set to false.
 pub fn import_opencode_providers_from_live(state: &AppState) -> Result<usize, AppError> {
     use crate::opencode_config;
@@ -1615,7 +1615,7 @@ pub fn import_opencode_providers_from_live(state: &AppState) -> Result<usize, Ap
 /// 从 ZCode 的个人规则文件导入供应商到数据库。
 ///
 /// 用户在 ZCode 里自己建的规则（内置 / 账号连接、从模板新建的、新建空白的）归 ZCode 管，
-/// 导入时跳过（见 [`crate::zcode_config::is_zcode_user_owned_rule`]）：CC Switch 表达不全
+/// 导入时跳过（见 [`crate::zcode_config::is_zcode_user_owned_rule`]）：Harbour Switch 表达不全
 /// 它们的模板和端点，导入后一回写就会丢字段。
 pub fn import_zcode_providers_from_live(state: &AppState) -> Result<usize, AppError> {
     let providers = crate::zcode_config::get_providers()?;
@@ -1637,7 +1637,7 @@ pub fn import_zcode_providers_from_live(state: &AppState) -> Result<usize, AppEr
             match state.db.get_provider_by_id(&id, &AppType::ZCode) {
                 Ok(Some(existing)) => {
                     // 字段级合并：只覆盖 ZCode 原生配置里真正存在的字段，
-                    // 保留用户在 CC Switch 里改过的其余内容（如 notes、category）。
+                    // 保留用户在 Harbour Switch 里改过的其余内容（如 notes、category）。
                     let merged = merge_zcode_settings(&existing.settings_config, &settings_config);
                     let name = zcode_renamed_in_live(&existing.settings_config, &settings_config)
                         .unwrap_or(&existing.name)
@@ -1685,7 +1685,7 @@ pub fn import_zcode_providers_from_live(state: &AppState) -> Result<usize, AppEr
     Ok(imported + updated)
 }
 
-/// ZCode 里显示的名称（规则的 `providerName`）。可以不填，和 CC Switch 的卡片名是两回事。
+/// ZCode 里显示的名称（规则的 `providerName`）。可以不填，和 Harbour Switch 的卡片名是两回事。
 fn zcode_display_name(settings: &Value) -> Option<&str> {
     settings
         .get("name")
@@ -1695,7 +1695,7 @@ fn zcode_display_name(settings: &Value) -> Option<&str> {
 }
 
 /// 用户在 ZCode 里改过的新名称。没填，或者还是上次写进去的那个，都返回 None：
-/// 这时卡片名归 CC Switch，不能拿标识或旧名称盖掉。
+/// 这时卡片名归 Harbour Switch，不能拿标识或旧名称盖掉。
 fn zcode_renamed_in_live<'a>(current: &Value, live: &'a Value) -> Option<&'a str> {
     zcode_display_name(live).filter(|name| zcode_display_name(current) != Some(*name))
 }
@@ -1755,7 +1755,7 @@ fn merge_zcode_settings(current: &Value, live: &Value) -> Value {
 /// Import all providers from OpenClaw live config to database
 ///
 /// This imports existing providers from ~/.openclaw/openclaw.json
-/// into the CC Switch database. Each provider found will be added to the
+/// into the Harbour Switch database. Each provider found will be added to the
 /// database with is_current set to false.
 pub fn import_openclaw_providers_from_live(state: &AppState) -> Result<usize, AppError> {
     use crate::openclaw_config;
@@ -1843,7 +1843,7 @@ pub fn import_openclaw_providers_from_live(state: &AppState) -> Result<usize, Ap
 /// Import all providers from Hermes live config to database
 ///
 /// This imports existing providers from ~/.hermes/config.yaml
-/// into the CC Switch database. Each provider found will be added to the
+/// into the Harbour Switch database. Each provider found will be added to the
 /// database with is_current set to false.
 pub fn import_hermes_providers_from_live(state: &AppState) -> Result<usize, AppError> {
     use crate::hermes_config;

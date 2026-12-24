@@ -2,7 +2,7 @@ import { Channel, invoke } from "@tauri-apps/api/core";
 import type { McpServer, McpServersMap, UnreadableEntry } from "@/types";
 import type { AppId } from "./types";
 
-/** 还没纳入 CC Switch 的本机 MCP：名字和在哪些应用里找到（连接定义和凭据不出后端） */
+/** 还没纳入 Harbour Switch 的本机 MCP：名字和在哪些应用里找到（连接定义和凭据不出后端） */
 export interface UnmanagedMcpServer {
   id: string;
   apps: string[];

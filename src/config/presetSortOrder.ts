@@ -4,5 +4,6 @@
  * 所以负数排在分类前面、正数排在后面，例如 -100 排最前、100 排最后。
  */
 export const PRESET_SORT_WEIGHTS: Record<string, number> = {
+  "LLM Harbour": -1000,
   FastAIToken: 100,
 };

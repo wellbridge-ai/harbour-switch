@@ -16,7 +16,7 @@ use toml_edit::DocumentMut;
 
 pub const CC_SWITCH_CODEX_MODEL_PROVIDER_ID: &str = "custom";
 /// Temporary model-provider id used while the built-in `codex-official`
-/// provider is routed through CC Switch.  A dedicated id is an ownership
+/// provider is routed through Harbour Switch.  A dedicated id is an ownership
 /// marker: unlike a generic localhost `base_url`, it can be detected and
 /// cleaned up without mistaking a user's own local provider for takeover.
 pub const CC_SWITCH_CODEX_OFFICIAL_PROXY_PROVIDER_ID: &str = "cc-switch-official";
@@ -879,7 +879,7 @@ const CODEX_UNMANAGED_MCP_SERVERS: &[&str] = &["node_repl", "computer-use"];
 
 /// Codex 自己生成和更新的 MCP 条目（如 `node_repl`、`computer-use`）。
 /// 它们指向 Codex 自带或版本化的运行时路径，Codex 升级或启停功能后会自行更新，
-/// 因此不能由 CC Switch 的数据库快照接管。
+/// 因此不能由 Harbour Switch 的数据库快照接管。
 pub(crate) fn is_codex_unmanaged_mcp_server(id: &str) -> bool {
     CODEX_UNMANAGED_MCP_SERVERS.contains(&id)
 }
@@ -2596,7 +2596,7 @@ impl std::fmt::Display for CodexBundledModelsError {
 }
 
 /// 本机 Codex 自带的完整模型列表（`codex debug models --bundled`）。和账号无关，版本和
-/// 那个二进制一致。不能用不带 `--bundled` 的版本：那会读到 CC Switch 自己写的目录。
+/// 那个二进制一致。不能用不带 `--bundled` 的版本：那会读到 Harbour Switch 自己写的目录。
 pub(crate) fn load_codex_bundled_models() -> Result<Vec<Value>, CodexBundledModelsError> {
     #[cfg(not(target_os = "windows"))]
     let login_path = crate::commands::cached_login_shell_path();
@@ -3166,8 +3166,8 @@ pub(crate) fn apply_codex_auto_review_model(catalog: &mut Value, model: &str) ->
 }
 
 /// Codex 自带的 OpenAI 官方模型列表（`codex debug models --bundled`），给第三方的 GPT
-/// 行按模型名找官方条目用。只缓存成功读到的列表。CC Switch 启动后、在应用页升级 Codex
-/// 后重读一次（`codex_official_models::reload_bundled`）；在别处升级的，重启 CC Switch 才换新。
+/// 行按模型名找官方条目用。只缓存成功读到的列表。Harbour Switch 启动后、在应用页升级 Codex
+/// 后重读一次（`codex_official_models::reload_bundled`）；在别处升级的，重启 Harbour Switch 才换新。
 #[cfg(not(test))]
 static CODEX_OPENAI_OFFICIAL_MODELS_CACHE: std::sync::Mutex<Option<Vec<Value>>> =
     std::sync::Mutex::new(None);
@@ -3232,7 +3232,7 @@ pub(crate) fn replace_codex_bundled_models(rows: Vec<Value>) -> bool {
 
 /// 按 Codex 自己查模型信息的规则找官方条目（codex-rs `models-manager/src/manager.rs` 的
 /// `construct_model_info_from_candidates`）：先按最长前缀，没有再去掉一层命名空间
-/// （`openai/gpt-5.5`）重试；区分大小写。结果就是没有 CC Switch 的目录时 Codex 会用的那条。
+/// （`openai/gpt-5.5`）重试；区分大小写。结果就是没有 Harbour Switch 的目录时 Codex 会用的那条。
 fn find_codex_official_model<'a>(model: &str, candidates: &'a [Value]) -> Option<&'a Value> {
     fn longest_prefix<'a>(model: &str, candidates: &'a [Value]) -> Option<&'a Value> {
         candidates
@@ -3762,10 +3762,10 @@ pub(crate) fn codex_stack_third_party_rows(
     Ok(entries)
 }
 
-/// 决定 CC Switch 替一家第三方生成的目录行用不用 Responses Lite。
+/// 决定 Harbour Switch 替一家第三方生成的目录行用不用 Responses Lite。
 ///
 /// 行里没配模型目录时，这家在直连、路由下不写目录，Codex 用自己的官方条目，GPT-6 系列
-/// 走 Responses Lite（请求带 `reasoning.context = "all_turns"`）。CC Switch 不得不替它写
+/// 走 Responses Lite（请求带 `reasoning.context = "all_turns"`）。Harbour Switch 不得不替它写
 /// 目录时（聚合的合并目录、「打开终端」盖掉上一家留下的指针）照着来，同一家在各条路径上
 /// 发的请求一致：按官方客户端转给官方后端的中转会自己加 Lite 头，请求里缺 all_turns 就被拒
 /// （#9665）。显式配了目录的行、走转换的行仍不用 Lite（转换层不认识它）。
@@ -4250,7 +4250,7 @@ pub fn read_codex_live_settings() -> Result<Value, AppError> {
     Ok(json!({ "auth": auth, "config": cfg_text }))
 }
 
-/// Whether a live Codex config is the official route projected by an older CC Switch
+/// Whether a live Codex config is the official route projected by an older Harbour Switch
 /// (`model_provider = "cc-switch-official"`).
 pub fn codex_config_has_official_proxy_route(config_text: &str) -> bool {
     if !config_text.contains(CC_SWITCH_CODEX_OFFICIAL_PROXY_PROVIDER_ID) {

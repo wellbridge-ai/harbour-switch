@@ -17,7 +17,7 @@ describe("error utilities", () => {
 
     expect(
       translatePiProviderMutationError(
-        "Pi models.json changed outside CC Switch",
+        "Pi models.json changed outside Harbour Switch",
         t,
       ),
     ).toBe("pi.provider.writeConflict");

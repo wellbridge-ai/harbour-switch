@@ -21,7 +21,7 @@ pub const UPDATE_READY_EVENT: &str = "app-update-ready";
 
 /// 启动后第一次检查的延迟：避开启动时的接管、导入等重活。
 const FIRST_CHECK_DELAY: Duration = Duration::from_secs(60);
-/// CC Switch 常驻托盘，一挂就是几天；只在启动时查一次，这个开关就形同虚设。
+/// Harbour Switch 常驻托盘，一挂就是几天；只在启动时查一次，这个开关就形同虚设。
 const CHECK_INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
 
 struct PendingUpdate {

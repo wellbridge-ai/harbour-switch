@@ -20,7 +20,7 @@ pub struct McpAppSyncOutcome {
     pub error: Option<String>,
 }
 
-/// 一个还没纳入 CC Switch 的本机 MCP：名字和在哪些应用里找到。连接定义和凭据留在原生文件里，不传给页面。
+/// 一个还没纳入 Harbour Switch 的本机 MCP：名字和在哪些应用里找到。连接定义和凭据留在原生文件里，不传给页面。
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UnmanagedMcpServer {
@@ -545,7 +545,7 @@ impl McpService {
                 );
             }
             AppType::ClaudeDesktop => {
-                log::debug!("Claude Desktop 3P profiles do not use CC Switch MCP sync, skipping");
+                log::debug!("Claude Desktop 3P profiles do not use Harbour Switch MCP sync, skipping");
             }
             AppType::Codex => {
                 // Codex uses TOML format, must use the correct function
@@ -604,7 +604,7 @@ impl McpService {
                 );
             }
             AppType::ClaudeDesktop => {
-                log::debug!("Claude Desktop 3P profiles do not use CC Switch MCP sync, skipping");
+                log::debug!("Claude Desktop 3P profiles do not use Harbour Switch MCP sync, skipping");
             }
             AppType::Codex => mcp::remove_server_from_codex(id)?,
             AppType::Gemini => mcp::remove_server_from_gemini(id)?,
@@ -669,7 +669,7 @@ impl McpService {
         Self::project_servers_to_app(&servers, app)
     }
 
-    /// 由 CC Switch 管理 MCP 的应用（Claude Desktop、OpenClaw 不支持）
+    /// 由 Harbour Switch 管理 MCP 的应用（Claude Desktop、OpenClaw 不支持）
     pub fn live_sync_apps() -> Vec<AppType> {
         AppType::all()
             .filter(|app| !matches!(app, AppType::OpenClaw | AppType::ClaudeDesktop))
@@ -688,7 +688,7 @@ impl McpService {
             let app = <AppType as std::str::FromStr>::from_str(raw)?;
             if !managed.contains(&app) {
                 return Err(AppError::Message(format!(
-                    "{} 不支持由 CC Switch 管理 MCP",
+                    "{} 不支持由 Harbour Switch 管理 MCP",
                     app.as_str()
                 )));
             }

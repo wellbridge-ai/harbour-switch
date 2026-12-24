@@ -1,7 +1,7 @@
-//! WorkBuddy / WorkBuddy AI 桌面端的官方账号：在 CC Switch 里收录、切换。
+//! WorkBuddy / WorkBuddy AI 桌面端的官方账号：在 Harbour Switch 里收录、切换。
 //!
 //! WorkBuddy 有国内版（WorkBuddy）和国际版（WorkBuddy AI）两个可并存的独立应用，均由桌面端
-//! 自己完成登录，CC Switch 只能把桌面端已经登好的那份凭据「拍快照」，以后再还原回去。
+//! 自己完成登录，Harbour Switch 只能把桌面端已经登好的那份凭据「拍快照」，以后再还原回去。
 //!
 //! 凭据是一组文件，必须按版本各自存、各自还原（严禁跨版本写回）：
 //! - 国内版 WorkBuddy：
@@ -24,7 +24,7 @@
 //! 的真登录。同目录的 `workbuddy-desktop*.device-report`、`.migrated` 是设备 / 迁移记录，
 //! 不算凭据，不动。
 //!
-//! 敏感字段是 WorkBuddy 的字段级加密信封 `{"$wbEncrypted":1,"envelope":"…"}`，CC Switch
+//! 敏感字段是 WorkBuddy 的字段级加密信封 `{"$wbEncrypted":1,"envelope":"…"}`，Harbour Switch
 //! 不解密，只读明文字段做展示（uid、类型、到期时间）；整份按字节原样保存。
 //!
 //! 登出标记是 `${info}.logged-out`（WorkBuddy `main/file-authentication-storage.js`
@@ -33,13 +33,13 @@
 //!
 //! 几条规矩：
 //! - 快照只在本机有效：加密信封依赖 keyblob 和系统级保护，换台电脑大概率解不开。
-//!   账号表存在 CC Switch 配置目录（`workbuddy_accounts.json`，0600），不参与云同步。
+//!   账号表存在 Harbour Switch 配置目录（`workbuddy_accounts.json`，0600），不参与云同步。
 //! - 切换前对应版本的桌面端必须已退出：运行中的客户端会 fs.watch 这些文件并回写覆盖。
 //! - 切换前先把当前那组文件收回到当前账号的副本（客户端可能已经刷新过 token）。
 //!   认不出账号的整组原样暂存到各自版本的 stash 文件，切走也不会丢。
 //! - 查看状态只刷新已收录的号：桌面端没收录过的登录不自动收进账号表，由用户点「收录」
 //!   显式收进来（`import_current`）。用户主动发起的新登录和重新登录照常收录。
-//! - 从 CC Switch 删账号只删自己的副本，不替客户端登出。
+//! - 从 Harbour Switch 删账号只删自己的副本，不替客户端登出。
 //! - 只管 `workbuddy-desktop` 与 `workbuddy-desktop-ai`：不碰 CodeBuddy
 //!   （`Tencent-Cloud.coding-copilot.info`）。
 //! - 额度只能经对应版本运行中的本地 IPC 只读查当前登着的号，结果缓存进账号表（见 [`quota`]）。
@@ -102,7 +102,7 @@ impl WorkBuddyEditionPaths {
     }
 
     /// 该版本 WorkBuddy 现在读的那个 auth 目录（规则见模块说明）。每次现查：WorkBuddy 可能在
-    /// CC Switch 开着时升级。
+    /// Harbour Switch 开着时升级。
     pub(crate) fn active_auth_dir(&self) -> PathBuf {
         let relocated = [
             self.edition.info_filename(),
@@ -520,7 +520,7 @@ impl WorkBuddyAccountManager {
     }
 
     /// 列出当前选中版本的账号，只刷新该版本已收录的号（客户端可能刷新 token）；没收录过的登录由用户
-    /// 显式收录。用户主动发起的新登录和重新登录照常在这里了结。只写 CC Switch 自己的
+    /// 显式收录。用户主动发起的新登录和重新登录照常在这里了结。只写 Harbour Switch 自己的
     /// 账号表，绝不碰客户端的凭据文件。
     pub fn status(&self) -> Result<WorkBuddyAccountStatus, AppError> {
         self.status_for(crate::workbuddy_config::current_edition())
@@ -900,7 +900,7 @@ impl WorkBuddyAccountManager {
         Ok(captured)
     }
 
-    /// 只删 CC Switch 里的副本，不碰 WorkBuddy 的文件。记进 `dismissed`，这样即便它正是
+    /// 只删 Harbour Switch 里的副本，不碰 WorkBuddy 的文件。记进 `dismissed`，这样即便它正是
     /// WorkBuddy 当前登着的号，也不会被自动收录马上加回来（想找回点「收录当前登录」即可）。
     pub fn remove(&self, account_id: &str) -> Result<(), AppError> {
         let mut store = self.lock();
@@ -1540,7 +1540,7 @@ fn ps_lines() -> Vec<String> {
 }
 
 /// `ps` 的一行是不是指定版本 WorkBuddy 的进程：路径里有一段正好叫对应 `.app`（别把
-/// `CC Switch Dev WorkBuddy.app` 这类名字算进去，也别把国内版和国际版混为一谈；一旦路径
+/// `Harbour Switch Dev WorkBuddy.app` 这类名字算进去，也别把国内版和国际版混为一谈；一旦路径
 /// 属于某个 `.app` 包，就只看 `.app` 包名，不再按末尾可执行文件名误判另一版本），
 /// 或无 `.app` 包时进程名就是对应 Linux 二进制名。
 #[cfg_attr(not(any(unix, test)), allow(dead_code))]

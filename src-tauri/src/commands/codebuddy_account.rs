@@ -23,9 +23,9 @@ fn login_command() -> String {
 
 /// 终端里也没有 `codebuddy`（常见于只装了 CodeBuddy IDE）时显示的提示。批处理文件不带编码
 /// 声明，中文会乱码，所以和脚本里其他提示一样用英文；括号会打断批处理的 `if (...)`，别加。
-const CLI_MISSING_HINT: &str = "[cc-switch] CodeBuddy CLI is not installed. CodeBuddy IDE alone is not enough to sign in here. Install CodeBuddy CLI from the Apps page in CC Switch, then add the account again.";
+const CLI_MISSING_HINT: &str = "[cc-switch] CodeBuddy CLI is not installed. CodeBuddy IDE alone is not enough to sign in here. Install CodeBuddy CLI from the Apps page in Harbour Switch, then add the account again.";
 
-/// `None` 只说明 CC Switch 没找到，不等于没装：终端的 PATH 可能比 GUI 进程的多。所以照常开终端，
+/// `None` 只说明 Harbour Switch 没找到，不等于没装：终端的 PATH 可能比 GUI 进程的多。所以照常开终端，
 /// 由终端判断，确实没有才显示提示。`where.exe` 没找到时返回 1，其他值是它自己没跑成，照常运行。
 #[cfg(target_os = "windows")]
 fn login_command_for(program: Option<&std::path::Path>) -> String {
@@ -103,7 +103,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         assert_eq!(run_without_located_cli(dir.path()), CLI_MISSING_HINT);
 
-        // CC Switch 没找到、终端 PATH 里有：照常运行，不显示提示
+        // Harbour Switch 没找到、终端 PATH 里有：照常运行，不显示提示
         #[cfg(not(target_os = "windows"))]
         {
             use std::os::unix::fs::PermissionsExt;

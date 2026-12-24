@@ -2589,7 +2589,7 @@ fn uninstall_keeps_a_dangling_link_to_another_path_when_the_managed_copy_is_miss
     );
 }
 
-/// #2279：主副本在 CC Switch 之外被删掉后，只有真的缺文件的记录会被列出和移除。
+/// #2279：主副本在 Harbour Switch 之外被删掉后，只有真的缺文件的记录会被列出和移除。
 #[test]
 #[serial_test::serial]
 fn missing_skills_are_listed_and_only_their_records_are_removed() {

@@ -40,7 +40,7 @@ enum ResumeMode {
     Default,
     /// Overridden CLI root resumed with `agy --gemini_dir=<root> --conversation=<id>`.
     CustomRoot(PathBuf),
-    /// CC Switch API-key private profile resumed with `agy --gemini_dir=<dir> --conversation=<id>`.
+    /// Harbour Switch API-key private profile resumed with `agy --gemini_dir=<dir> --conversation=<id>`.
     PrivateProfile(PathBuf),
     /// Desktop app (`antigravity`), standalone IDE (`antigravity-ide`), or external ACP-managed
     /// conversation (standalone `antigravity-acp`, T3 Code or Orca) that cannot be resumed via

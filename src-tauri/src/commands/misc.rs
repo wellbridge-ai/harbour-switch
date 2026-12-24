@@ -817,9 +817,9 @@ pub(super) fn app_has_direct_installer(tool: &str, method: &str, platform: &str)
         .is_some_and(|installer| installer.platforms.iter().any(|target| target == platform))
 }
 
-/// Whether `tool` documents `channel` on `platform` in CC Switch's install catalog
+/// Whether `tool` documents `channel` on `platform` in Harbour Switch's install catalog
 /// (`appInstallers.json` + `installCommands.ts`). This only decides which directories to
-/// search and whether a channel CC Switch cannot update itself gets the Update Guide.
+/// search and whether a channel Harbour Switch cannot update itself gets the Update Guide.
 /// Never use it to decide whether an installation can be updated: the catalog lists what
 /// we recommend, so gating on it silently hides updates for every channel it omits.
 /// `resolve_update_command` answers that.
@@ -1540,7 +1540,7 @@ pub async fn run_tool_lifecycle_action(
                         return Err(if manager == "yarn" {
                             "Yarn Classic (1.x) is required for global installs.".into()
                         } else if manager == "pnpm" {
-                            "pnpm global bin directory is unavailable. Run pnpm setup in your terminal and restart CC Switch.".into()
+                            "pnpm global bin directory is unavailable. Run pnpm setup in your terminal and restart Harbour Switch.".into()
                         } else if manager == "powershell" {
                             "PowerShell is not available.".into()
                         } else if manager == "cmd" {

@@ -846,7 +846,7 @@ describe("SwitchModePanel — Stack mode", () => {
     renderPanel("codex", { route: provider("route") });
     await screen.findByText("proxy.stackMode.codexStale.title");
 
-    // 用户退出并重启了 Codex，再切回一直没被隐藏的 CC Switch：只有 focus，没有 visibilitychange。
+    // 用户退出并重启了 Codex，再切回一直没被隐藏的 Harbour Switch：只有 focus，没有 visibilitychange。
     stale = false;
     fireEvent.focus(window);
     await waitFor(() =>

@@ -132,7 +132,7 @@ const OMP_INSTALL_WINDOWS_SCRIPT: &str = "irm https://omp.sh/install.ps1 | iex";
 /// Antigravity CLI 官方 installer：把原生二进制放进 `~/.local/bin`，再跑 `agy install`
 /// 把该目录加进 shell 配置。目标处已有 `agy` 时它只提示已安装、exit 0，所以只用于新装；
 /// 升级一般走 `agy update`（实测非 TTY 下照常检查并安装），但 Windows 默认安装上
-/// `agy update` 自带 10 分钟硬超时，300+ MB 的包在慢网络下必然超时，改由 CC Switch
+/// `agy update` 自带 10 分钟硬超时，300+ MB 的包在慢网络下必然超时，改由 Harbour Switch
 /// 按同一份官方清单下载、校验并替换（见 `agy_windows_update_script`）。
 /// Qoder CLI 官方 installer（国际版 / 国内版各一个地址）。`--force` 覆盖已有安装，
 /// 所以同一条命令既能新装，也能给 `qodercli update` 失败时兜底。
@@ -1953,7 +1953,7 @@ pub(super) fn process_elevated() -> bool {
 ///
 /// 为什么不看退出码：`scoop update -g` 缺权限时 `scoop-update.ps1` 打印
 /// `You need admin rights to update global apps.` 再 `exit 1`，但正式版 scoop 的
-/// `bin\scoop.ps1` 调用子命令后没把退出码传出去、`scoop.cmd` 最终返回 0——CC Switch 收到的
+/// `bin\scoop.ps1` 调用子命令后没把退出码传出去、`scoop.cmd` 最终返回 0——Harbour Switch 收到的
 /// 是「成功」，前端只能报成「版本没变」。所以执行前自己查令牌。
 ///
 /// `elevated` 由调用方注入（生产是 `process_elevated`，单测传固定闭包）：两条分支都能在
@@ -1968,7 +1968,7 @@ pub(super) fn scoop_global_update_denied(
         return None;
     }
     Some(format!(
-        "Global Scoop app {app} needs administrator rights. CC Switch is not elevated, so the \
+        "Global Scoop app {app} needs administrator rights. Harbour Switch is not elevated, so the \
          update was not run: Scoop prints \"You need admin rights to update global apps.\" and \
          exits 1, but scoop.cmd drops that exit code and returns 0, which would look like a \
          silent success. Run this in an elevated terminal: scoop update -g {app}"
