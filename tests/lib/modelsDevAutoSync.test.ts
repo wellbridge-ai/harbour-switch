@@ -27,7 +27,7 @@ import {
 } from "@/lib/modelsDevAutoSync";
 
 const state = {
-  configPath: "C:/Users/test/.cc-switch/model-pricing.json",
+  configPath: "C:/Users/test/.harbour-switch/model-pricing.json",
   config: {
     autoSyncEnabled: true,
     includeCommonModels: true,

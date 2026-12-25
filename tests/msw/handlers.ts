@@ -61,7 +61,7 @@ export const handlers = [
   ),
   http.post(`${TAURI_ENDPOINT}/get_models_dev_sync_config`, () =>
     success({
-      configPath: "C:/Users/test/.cc-switch/model-pricing.json",
+      configPath: "C:/Users/test/.harbour-switch/model-pricing.json",
       config: {
         source: "models.dev",
         autoSyncEnabled: true,
@@ -290,7 +290,7 @@ export const handlers = [
   http.post(`${TAURI_ENDPOINT}/get_missing_skills`, () => success([])),
   http.post(`${TAURI_ENDPOINT}/remove_missing_skills`, () => success([])),
   http.post(`${TAURI_ENDPOINT}/get_cc_switch_skills_dir`, () =>
-    success("/home/test/.cc-switch/skills"),
+    success("/home/test/.harbour-switch/skills"),
   ),
   http.post(`${TAURI_ENDPOINT}/open_cc_switch_skills_dir`, () => success(true)),
   // 仓库访问令牌（#9666）：默认一个都没有，保存 / 删除原样回主机名
