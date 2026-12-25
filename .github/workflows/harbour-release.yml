@@ -20,7 +20,7 @@ jobs:
           # Intel pool: arm64 macos-latest/macos-15 queues repeatedly cancelled
           # (runner not acquired, Dec 2026). Universal build cross-compiles
           # aarch64 + x86_64 from the Intel host with both targets installed.
-          - platform: macos-15-intel
+          - platform: macos-26-intel
             args: --target universal-apple-darwin
           - platform: windows-latest
             args: ""
