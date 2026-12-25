@@ -1,0 +1,26 @@
+{
+  "version": "0.1.4",
+  "items": [
+    {
+      "type": "changed",
+      "zh": "全新 LLM Harbour 配色：深海军蓝、奶油色与金色灯塔光束，浅色与深色模式均已对齐 llmharbour.com 的品牌色",
+      "zh-TW": "全新 LLM Harbour 配色：深海軍藍、奶油色與金色燈塔光束，淺色與深色模式均已對齊 llmharbour.com 的品牌色",
+      "en": "New LLM Harbour colour theme and logos: deep navy, cream and gold lighthouse beam with the LLM Harbour lighthouse mark in the sidebar, About page and window icon, in both light and dark modes, matching llmharbour.com",
+      "ja": "LLM Harbour カラーテーマを採用：ディープネイビー、クリーム、ゴールドの灯台ビーム。ライト／ダーク両モードで llmharbour.com のブランドカラーに統一"
+    },
+    {
+      "type": "added",
+      "zh": "侧边栏新增「Set up with LLM Harbour」面板：一键为 Claude Code、Codex、Gemini CLI、OpenCode 等复制配置，并可直接前往 llmharbour.com 控制台购买/充值积分（浏览器内信用卡付款）",
+      "zh-TW": "側邊欄新增「Set up with LLM Harbour」面板：一鍵為 Claude Code、Codex、Gemini CLI、OpenCode 等複製設定，並可直接前往 llmharbour.com 控制台購買/充值積分（瀏覽器內信用卡付款）",
+      "en": "New sidebar 'Set up with LLM Harbour' panel: copy config snippets for Claude Code, Codex, Gemini CLI, OpenCode and more, and buy/top up credits via the llmharbour.com console in your browser (credit card only)",
+      "ja": "サイドバーに「Set up with LLM Harbour」パネルを追加：Claude Code、Codex、Gemini CLI、OpenCode などの設定スニペットをコピーでき、llmharbour.com コンソールでクレジット購入／チャージも可能（ブラウザでクレジットカード決済）"
+    },
+    {
+      "type": "fixed",
+      "zh": "继续与 CC Switch 完全隔离：使用自己的 ~/.harbour-switch 配置目录，首次启动不改写工具配置",
+      "zh-TW": "繼續與 CC Switch 完全隔離：使用自己的 ~/.harbour-switch 設定目錄，首次啟動不改寫工具設定",
+      "en": "Still fully isolated from CC Switch: own ~/.harbour-switch config directory, first launch does not rewrite tool configs",
+      "ja": "CC Switch から完全分離を継続：専用の ~/.harbour-switch 設定ディレクトリを使用し、初回起動でツール設定を書き換えません"
+    }
+  ]
+}
