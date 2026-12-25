@@ -1743,6 +1743,10 @@ pub fn run() {
             commands::get_xai_oauth_quota,
             commands::get_coding_plan_quota,
             commands::get_balance,
+            commands::harbour_credit,
+            commands::harbour_login,
+            commands::harbour_set_api_key,
+            commands::harbour_logout,
             // Unified MCP management (SQLite SSOT)
             commands::get_mcp_servers,
             commands::scan_unmanaged_mcp_servers,

@@ -1,23 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <!-- Harbour Switch / LLM Harbour lighthouse mark, adapted from the official LLM Harbour profile artwork -->
+  <!-- Harbour Switch / LLM Harbour lighthouse only, transparent background (no plate, no ring) -->
   <defs>
-    <radialGradient id="bg" cx="50%" cy="38%" r="78%">
-      <stop offset="0%" stop-color="#12365e"/><stop offset="55%" stop-color="#0a1e38"/><stop offset="100%" stop-color="#050b18"/>
-    </radialGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffd97a" stop-opacity=".95"/><stop offset="100%" stop-color="#ffd97a" stop-opacity="0"/>
+    <linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8a33d" stop-opacity=".85"/><stop offset="100%" stop-color="#e8a33d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#e8a33d" stop-opacity=".85"/><stop offset="100%" stop-color="#e8a33d" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="222" fill="none" stroke="#e8a33d" stroke-width="7" opacity=".9"/>
-  <polygon points="256,142 452,84 452,200" fill="url(#beam)" opacity=".55"/>
-  <polygon points="256,142 60,84 60,200" fill="url(#beam)" opacity=".35" transform="scale(-1,1) translate(-512,0)"/>
-  <polygon points="228,368 242,176 270,176 284,368" fill="#f4efe4"/>
-  <polygon points="235,272 277,272 281,320 231,320" fill="#c8433c"/>
-  <polygon points="240,210 272,210 275,244 237,244" fill="#c8433c"/>
-  <rect x="234" y="158" width="44" height="20" rx="4" fill="#12283f"/>
-  <circle cx="256" cy="142" r="19" fill="#ffd97a"/>
-  <polygon points="256,104 286,158 226,158" fill="#12283f"/>
-  <path d="M96 392 q36-24 72 0 t72 0 t72 0 t72 0" fill="none" stroke="#7fc7e8" stroke-width="11" stroke-linecap="round"/>
-  <path d="M132 428 q34-21 68 0 t68 0 t68 0" fill="none" stroke="#e8a33d" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <polygon points="256,148 472,74 472,222" fill="url(#beamR)"/>
+  <polygon points="256,148 40,74 40,222" fill="url(#beamL)"/>
+  <polygon points="205,440 232,190 280,190 307,440" fill="#f4efe4" stroke="#12283f" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="228,228 284,228 288,268 224,268" fill="#c8433c"/>
+  <polygon points="216,300 296,300 302,355 210,355" fill="#c8433c"/>
+  <rect x="246" y="392" width="20" height="48" rx="10" fill="#12283f"/>
+  <rect x="226" y="168" width="60" height="24" rx="5" fill="#12283f"/>
+  <circle cx="256" cy="148" r="21" fill="#ffd97a" stroke="#12283f" stroke-width="6"/>
+  <polygon points="256,76 292,134 220,134" fill="#12283f" stroke="#12283f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M176 456 H336" fill="none" stroke="#e8a33d" stroke-width="11" stroke-linecap="round"/>
 </svg>

@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Check, Copy, CreditCard, ExternalLink, KeyRound } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import { Check, Copy, CreditCard, ExternalLink, KeyRound, LogOut, RefreshCw } from "lucide-react";
 import type { AppId } from "@/lib/api";
 import { settingsApi } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
@@ -105,6 +106,187 @@ const TOOLS: HarbourTool[] = [
   },
 ];
 
+
+interface HarbourCredit {
+  logged_in: boolean;
+  email: string | null;
+  source: string | null;
+  available_usd: string | null;
+  currency: string | null;
+  in_debt: boolean;
+  error: string | null;
+}
+
+/** Seamless LLM Harbour credit: sign in once (email/password or
+ * lh_live_ key), balance shows here and refreshes on open, on
+ * window focus, every 5 minutes and on demand. Credentials are
+ * stored by the Rust side in ~/.harbour-switch — never in the
+ * webview, never logged. No mock balance: errors show as errors. */
+function HarbourCreditSection() {
+  const [credit, setCredit] = useState<HarbourCredit | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [apiKey, setApiKey] = useState("");
+  const [useKey, setUseKey] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    try {
+      setCredit(await invoke<HarbourCredit>("harbour_credit"));
+    } catch {
+      /* keep last known state */
+    }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+    const id = window.setInterval(() => void refresh(), 5 * 60 * 1000);
+    const onFocus = () => void refresh();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [refresh]);
+
+  const run = async (fn: () => Promise<HarbourCredit>) => {
+    setBusy(true);
+    setFormError(null);
+    try {
+      setCredit(await fn());
+      setPassword("");
+      setApiKey("");
+    } catch (e) {
+      setFormError(typeof e === "string" ? e : "sign-in failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const inputCls =
+    "w-full rounded-control border border-border bg-background px-1.5 py-1 text-caption text-fg-1 placeholder:text-fg-2";
+  const balance =
+    credit?.available_usd != null
+      ? Number(credit.available_usd).toLocaleString("en-US", {
+          style: "currency",
+          currency: credit.currency ?? "USD",
+        })
+      : null;
+
+  return (
+    <div className="mt-2 rounded-control border border-border bg-subtle/50 p-2">
+      <div className="flex items-center justify-between gap-1">
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-fg-2">
+          LLM Harbour credit
+        </span>
+        {credit?.logged_in && (
+          <span className="flex items-center gap-0.5">
+            <button
+              type="button"
+              title="Refresh balance"
+              aria-label="Refresh balance"
+              onClick={() => void refresh()}
+              className="flex h-5 w-5 items-center justify-center rounded-control text-fg-2 hover:bg-subtle hover:text-fg-1"
+            >
+              <RefreshCw className="h-3 w-3" />
+            </button>
+            <button
+              type="button"
+              title="Sign out (this app only)"
+              aria-label="Sign out"
+              onClick={() => void run(() => invoke<HarbourCredit>("harbour_logout"))}
+              className="flex h-5 w-5 items-center justify-center rounded-control text-fg-2 hover:bg-subtle hover:text-fg-1"
+            >
+              <LogOut className="h-3 w-3" />
+            </button>
+          </span>
+        )}
+      </div>
+
+      {credit?.logged_in ? (
+        <>
+          <div className="mt-0.5 text-lg font-bold leading-tight text-[var(--action-bg)]">
+            {balance ?? "—"}
+          </div>
+          <div className="truncate text-[11px] leading-tight text-fg-2">
+            {credit.email ?? (credit.source === "api_key" ? "API key" : "")}
+            {credit.in_debt ? " · in debt, top up to continue" : ""}
+          </div>
+          {credit.error && (
+            <div className="mt-1 text-[11px] leading-tight text-fg-2">{credit.error}</div>
+          )}
+        </>
+      ) : (
+        <>
+          <div className="mt-0.5 text-[11px] leading-tight text-fg-2">
+            Sign in to see your credit balance here.
+          </div>
+          {useKey ? (
+            <input
+              type="password"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              placeholder="lh_live_..."
+              autoComplete="off"
+              className={`${inputCls} mt-1.5`}
+            />
+          ) : (
+            <>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="LLM Harbour email"
+                autoComplete="username"
+                className={`${inputCls} mt-1.5`}
+              />
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                autoComplete="current-password"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !busy)
+                    void run(() =>
+                      invoke<HarbourCredit>("harbour_login", { email, password }),
+                    );
+                }}
+                className={`${inputCls} mt-1`}
+              />
+            </>
+          )}
+          {formError && (
+            <div className="mt-1 text-[11px] leading-tight text-red-500">{formError}</div>
+          )}
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() =>
+              void run(() =>
+                useKey
+                  ? invoke<HarbourCredit>("harbour_set_api_key", { apiKey })
+                  : invoke<HarbourCredit>("harbour_login", { email, password }),
+              )
+            }
+            className="mt-1.5 w-full rounded-control bg-[var(--action-bg)] px-2 py-1.5 text-caption font-semibold text-[var(--action-fg)] hover:bg-[var(--action-hover)] disabled:opacity-60"
+          >
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setUseKey((v) => !v)}
+            className="mt-1 w-full text-center text-[11px] text-fg-2 hover:text-fg-1"
+          >
+            {useKey ? "Use email + password instead" : "Use an lh_live_ API key instead"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function HarbourPanel({
   onSelectApp,
 }: {
@@ -131,6 +313,8 @@ export function HarbourPanel({
           </div>
         </div>
       </div>
+
+      <HarbourCreditSection />
 
       <div className="mt-2 flex flex-col gap-1">
         {TOOLS.map((tool) => (
