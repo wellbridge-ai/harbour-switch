@@ -1,0 +1,12 @@
+{
+  "version": "0.1.3",
+  "items": [
+    {
+      "type": "fixed",
+      "zh": "与 CC Switch 完全隔离：Harbour Switch 现在使用自己的 ~/.harbour-switch 配置目录和数据库，不再读取或接管 ~/.cc-switch 的数据，首次启动也不会改写你的工具配置",
+      "zh-TW": "與 CC Switch 完全隔離：Harbour Switch 現在使用自己的 ~/.harbour-switch 設定目錄和資料庫，不再讀取或接管 ~/.cc-switch 的資料，首次啟動也不會改寫你的工具設定",
+      "en": "Fully isolated from CC Switch: Harbour Switch now uses its own ~/.harbour-switch config directory and database, never reads or takes over ~/.cc-switch data, and first launch no longer rewrites your tool configs",
+      "ja": "CC Switch から完全分離：Harbour Switch は専用の ~/.harbour-switch 設定ディレクトリとデータベースを使い、~/.cc-switch のデータを読み取ったり引き継いだりせず、初回起動でツール設定を書き換えることもなくなりました"
+    }
+  ]
+}

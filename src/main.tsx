@@ -62,7 +62,7 @@ interface ConfigLoadErrorPayload {
 async function handleConfigLoadError(
   payload: ConfigLoadErrorPayload | null,
 ): Promise<void> {
-  const path = payload?.path ?? "~/.cc-switch/cc-switch.db";
+  const path = payload?.path ?? "~/.harbour-switch/harbour-switch.db";
   const detail = payload?.error ?? "Unknown error";
 
   await message(

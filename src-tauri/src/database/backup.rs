@@ -43,7 +43,7 @@ fn lock_backup_file_operations() -> BackupFileOperationGuard {
 
 /// Backups are built under this prefix with a `.tmp` suffix, then published
 /// as `*.db`. Only a crashed backup leaves such a file behind.
-const BACKUP_TEMP_PREFIX: &str = ".cc-switch-backup-";
+const BACKUP_TEMP_PREFIX: &str = ".harbour-switch-backup-";
 /// A backup temp file is written continuously while its backup runs, so one
 /// that has not changed for this long belongs to no running backup.
 const ORPHAN_BACKUP_TEMP_MIN_AGE: std::time::Duration = std::time::Duration::from_secs(24 * 3600);
@@ -642,7 +642,7 @@ impl Database {
     where
         F: FnOnce(&Path, &Path) -> Result<(), AppError>,
     {
-        let db_path = get_app_config_dir().join("cc-switch.db");
+        let db_path = get_app_config_dir().join("harbour-switch.db");
         if !db_path.exists() {
             return Ok(None);
         }
@@ -832,7 +832,7 @@ impl Database {
         Ok(())
     }
 
-    /// 删除崩溃遗留的备份临时文件（`.cc-switch-backup-*.tmp` 及其旁路文件）。
+    /// 删除崩溃遗留的备份临时文件（`.harbour-switch-backup-*.tmp` 及其旁路文件）。
     /// 进行中的备份持有备份文件操作锁并持续写入临时文件，所以持锁时只有超过
     /// `ORPHAN_BACKUP_TEMP_MIN_AGE` 未修改的临时文件才会被删除。
     fn remove_orphan_backup_temp_files(_backup_file_guard: &BackupFileOperationGuard, dir: &Path) {

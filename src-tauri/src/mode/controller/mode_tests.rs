@@ -885,7 +885,7 @@ async fn startup_moves_legacy_takeover_state_over_to_the_modes() {
                 .is_none(),
             "the old version would replay a leftover backup row after a downgrade"
         );
-        let drained = home.dir.path().join(".cc-switch/backups/proxy-live-backup");
+        let drained = home.dir.path().join(".harbour-switch/backups/proxy-live-backup");
         assert_eq!(
             fs::read_dir(&drained).unwrap().count(),
             1,
@@ -1633,7 +1633,7 @@ base_url = "https://mine.example/v1"
 wire_api = "responses"
 experimental_bearer_token = "sk-mine"
 
-[model_providers.cc-switch]
+[model_providers.harbour-switch]
 name = "Custom"
 base_url = "https://legacy.example/v1"
 experimental_bearer_token = "sk-legacy"

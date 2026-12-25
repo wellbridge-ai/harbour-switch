@@ -998,7 +998,7 @@ pub(crate) fn has_uninitialized_profiles() -> Result<bool, AppError> {
 }
 
 fn profile_receipt_path() -> PathBuf {
-    data_dir().join(".cc-switch-profile-sync.json")
+    data_dir().join(".harbour-switch-profile-sync.json")
 }
 
 fn parse_profile_receipt(text: &str) -> Result<Vec<String>, AppError> {
@@ -2719,7 +2719,7 @@ mod tests {
         let _home = DshHome::new();
         let providers = IndexMap::from([("gateway".into(), editor_config())]);
         let servers = IndexMap::from([("fetch".into(), json!({"command":"node"}))]);
-        let receipt = data_dir().join(".cc-switch-profile-sync.json");
+        let receipt = data_dir().join(".harbour-switch-profile-sync.json");
         let result = initialize_profiles_and_commit(&providers, &servers, || {
             Err::<(), _>(AppError::Database("injected".into()))
         });
@@ -2758,7 +2758,7 @@ mod tests {
         .unwrap();
         let providers = IndexMap::from([("gateway".into(), editor_config())]);
         initialize_profiles(&providers, &IndexMap::new()).unwrap();
-        assert!(data_dir().join(".cc-switch-profile-sync.json").exists());
+        assert!(data_dir().join(".harbour-switch-profile-sync.json").exists());
         for name in ["web", "desktop"] {
             assert!(get_providers_from(&profile_path(name), &credentials_path())
                 .unwrap()
