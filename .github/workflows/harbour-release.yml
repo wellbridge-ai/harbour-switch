@@ -40,8 +40,20 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      # rust-toolchain.toml is the single source of truth for the Rust version.
+      # Install that pinned toolchain (not `stable`) so the macOS universal targets
+      # are added to the toolchain Cargo actually uses under the rustup override.
+      - name: Read pinned Rust toolchain
+        id: rust-toolchain
+        shell: bash
+        run: |
+          channel=$(sed -nE 's/^channel *= *"([^"]+)".*/\1/p' rust-toolchain.toml)
+          test -n "$channel"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+
       - uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: ${{ steps.rust-toolchain.outputs.channel }}
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
