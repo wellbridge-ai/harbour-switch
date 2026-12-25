@@ -1,0 +1,12 @@
+{
+  "version": "0.1.2",
+  "items": [
+    {
+      "type": "fixed",
+      "zh": "修复发布流水线：移除重复的 pnpm 版本声明，Windows、macOS 和 Linux 安装包恢复正常构建",
+      "zh-TW": "修復發佈流水線：移除重複的 pnpm 版本聲明，Windows、macOS 和 Linux 安裝包恢復正常建置",
+      "en": "Fixed the release pipeline by removing the duplicate pnpm version declaration so Windows, macOS and Linux installers build again",
+      "ja": "リリースパイプラインを修正：重複した pnpm バージョン指定を削除し、Windows・macOS・Linux のインストーラーが再びビルドされるように"
+    }
+  ]
+}
