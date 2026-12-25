@@ -47,6 +47,12 @@ jobs:
         with:
           targets: ${{ startsWith(matrix.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
+      # rust-toolchain.toml pins channel 1.95, so targets added to "stable"
+      # above do not apply; add both mac targets to the pinned toolchain.
+      - name: Install macOS Rust targets
+        if: startsWith(matrix.platform, 'macos')
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
       - uses: swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
