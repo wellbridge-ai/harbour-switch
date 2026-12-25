@@ -1,6 +1,6 @@
 [package]
 name = "harbour-switch"
-version = "0.1.1"
+version = "0.1.2"
 description = "Harbour Switch by LLM Harbour — one-click provider switching for AI coding tools"
 authors = ["LLM Harbour", "Jason Young (upstream CC Switch)"]
 license = "MIT"
