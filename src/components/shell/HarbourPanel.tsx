@@ -166,7 +166,7 @@ function HarbourCreditSection() {
   };
 
   const inputCls =
-    "w-full rounded-control border border-border bg-background px-1.5 py-1 text-caption text-fg-1 placeholder:text-fg-2";
+    "w-full rounded-control border border-[#22365a] bg-[#0e1e3a] px-2.5 py-2 text-caption text-[#f4efe4] placeholder:text-[#93a5b8] outline-none focus:border-[var(--action-bg)]";
   const balance =
     credit?.available_usd != null
       ? Number(credit.available_usd).toLocaleString("en-US", {
@@ -176,9 +176,9 @@ function HarbourCreditSection() {
       : null;
 
   return (
-    <div className="mt-2 rounded-control border border-border bg-subtle/50 p-2">
+    <div className="mt-2.5 rounded-panel bg-[var(--inverse-bg)] p-3 text-[var(--inverse-fg)] shadow-v7-sm">
       <div className="flex items-center justify-between gap-1">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-fg-2">
+        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#93a5b8]">
           LLM Harbour credit
         </span>
         {credit?.logged_in && (
@@ -207,10 +207,10 @@ function HarbourCreditSection() {
 
       {credit?.logged_in ? (
         <>
-          <div className="mt-0.5 text-lg font-bold leading-tight text-[var(--action-bg)]">
+          <div className="mt-1 text-[28px] font-bold leading-none text-[var(--action-hover)]">
             {balance ?? "—"}
           </div>
-          <div className="truncate text-[11px] leading-tight text-fg-2">
+          <div className="mt-1 truncate text-[11px] leading-tight text-[#93a5b8]">
             {credit.email ?? (credit.source === "api_key" ? "API key" : "")}
             {credit.in_debt ? " · in debt, top up to continue" : ""}
           </div>
@@ -220,7 +220,7 @@ function HarbourCreditSection() {
         </>
       ) : (
         <>
-          <div className="mt-0.5 text-[11px] leading-tight text-fg-2">
+          <div className="mt-1 text-[11px] leading-tight text-[#b8c4ce]">
             Sign in to see your credit balance here.
           </div>
           {useKey ? (
@@ -278,7 +278,7 @@ function HarbourCreditSection() {
           <button
             type="button"
             onClick={() => setUseKey((v) => !v)}
-            className="mt-1 w-full text-center text-[11px] text-fg-2 hover:text-fg-1"
+            className="mt-1.5 w-full text-center text-[11px] text-[#93a5b8] hover:text-[#f4efe4]"
           >
             {useKey ? "Use email + password instead" : "Use an lh_live_ API key instead"}
           </button>
@@ -399,9 +399,9 @@ export function HarbourPanel({
   };
 
   return (
-    <div className="mx-2 mb-1.5 rounded-panel border border-border bg-card p-2.5">
+    <div className="mx-2 mb-2 rounded-panel border border-border bg-card p-3 shadow-v7-md">
       <div className="flex items-center gap-2">
-        <img src={harbourLogo} alt="" draggable={false} className="h-6 w-6 shrink-0 rounded" />
+        <img src={harbourLogo} alt="" draggable={false} className="h-8 w-8 shrink-0" />
         <div className="min-w-0">
           <div className="truncate text-caption font-semibold text-fg-1">
             Set up with LLM Harbour
@@ -414,7 +414,7 @@ export function HarbourPanel({
 
       <HarbourCreditSection />
 
-      <div className="mt-2 flex flex-col gap-1.5">
+      <div className="mt-2.5 flex flex-col gap-1.5">
         {TOOLS.map((tool) => {
           const st = states[tool.app];
           const label = st?.busy
@@ -425,7 +425,7 @@ export function HarbourPanel({
                 ? "Set up LLM Harbour"
                 : "Install";
           return (
-            <div key={tool.app}>
+            <div key={tool.app} className="rounded-panel border border-border bg-background/60 px-1.5 py-1.5">
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -447,7 +447,7 @@ export function HarbourPanel({
                       ? `One click: apply LLM Harbour to ${tool.label}`
                       : `One click: install ${tool.label}, then set up LLM Harbour`
                   }
-                  className="flex shrink-0 items-center gap-1 rounded-control bg-[var(--action-bg)] px-2 py-1 text-[11px] font-semibold text-[var(--action-fg)] hover:bg-[var(--action-hover)] disabled:opacity-60"
+                  className={`flex shrink-0 items-center gap-1 rounded-control px-2.5 py-1.5 text-[11px] font-semibold disabled:opacity-70 ${st?.done ? "bg-[#e2f2e7] text-[#1e7a4c]" : st?.busy ? "bg-[var(--action-soft)] text-[var(--action-text)]" : st?.installed ? "bg-[var(--inverse-bg)] text-[var(--inverse-fg)] hover:bg-[var(--inverse-hover)]" : "bg-[var(--action-bg)] text-[var(--action-fg)] hover:bg-[var(--action-hover)]"}`}
                 >
                   {st?.busy ? (
                     <Loader2 className="h-3 w-3 animate-spin" />
@@ -489,7 +489,7 @@ export function HarbourPanel({
       <button
         type="button"
         onClick={() => void settingsApi.openExternal(CONSOLE_URL)}
-        className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-control bg-[var(--action-bg)] px-2 py-1.5 text-caption font-semibold text-[var(--action-fg)] hover:bg-[var(--action-hover)]"
+        className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-control bg-[var(--action-bg)] px-2 py-2.5 text-caption font-semibold text-[var(--action-fg)] shadow-v7-sm hover:bg-[var(--action-hover)]"
       >
         <CreditCard className="h-3.5 w-3.5" />
         Buy credits / Top up

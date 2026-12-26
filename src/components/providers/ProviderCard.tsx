@@ -515,7 +515,7 @@ export function ProviderCard({
     <div
       data-tour="provider-card"
       className={cn(
-        "group relative rounded-panel border transition-[border-color,box-shadow,background-color] duration-150",
+        "group relative rounded-panel border shadow-v7-sm transition-[border-color,box-shadow,background-color] duration-150 hover:shadow-v7-md",
         presentation.tone
           ? TONE_CLASS[presentation.tone]
           : "border-border bg-surface hover:border-border-strong hover:shadow-v7-sm",
