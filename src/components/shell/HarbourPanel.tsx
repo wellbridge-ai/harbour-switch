@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Check, Copy, CreditCard, ExternalLink, KeyRound, LogOut, RefreshCw } from "lucide-react";
+import { Check, Copy, CreditCard, Download, ExternalLink, KeyRound, Loader2, LogOut, RefreshCw, Sparkles } from "lucide-react";
+import { listen } from "@tauri-apps/api/event";
 import type { AppId } from "@/lib/api";
 import { settingsApi } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
@@ -287,12 +288,109 @@ function HarbourCreditSection() {
   );
 }
 
+type ToolState = {
+  installed: boolean | null;
+  version: string | null;
+  busy: boolean;
+  status: string | null;
+  error: string | null;
+  done: boolean;
+};
+
+const CLI_TOOLS = TOOLS.filter((t) => t.app !== "claude-desktop").map((t) => t.app);
+
+/** One-click install buttons: detect -> install via the official
+ * lifecycle route (npm/native installer, progress streamed) ->
+ * apply the LLM Harbour preset with the saved lh_live_ key.
+ * Claude Desktop has no silent installer, so its button opens the
+ * official download page and says so. */
+function useOneClickTools(onSelectApp: (app: AppId) => void) {
+  const [states, setStates] = useState<Record<string, ToolState>>({});
+  const patch = useCallback((app: string, p: Partial<ToolState>) => {
+    setStates((s) => {
+      const base: ToolState = s[app] ?? {
+        installed: null, version: null, busy: false, status: null, error: null, done: false,
+      };
+      return { ...s, [app]: { ...base, ...p } };
+    });
+  }, []);
+
+  const detect = useCallback(async () => {
+    try {
+      const versions = await settingsApi.getToolVersions(CLI_TOOLS);
+      for (const v of versions) {
+        patch(v.name, {
+          installed: !!v.version && !v.installed_but_broken,
+          version: v.version,
+        });
+      }
+    } catch { /* detection unavailable: buttons still install */ }
+    try {
+      const desktop = await settingsApi.getOfficialClaudeDesktopInstallation();
+      patch("claude-desktop", { installed: !!desktop, version: desktop?.version ?? null });
+    } catch { /* ignore */ }
+  }, [patch]);
+
+  useEffect(() => {
+    void detect();
+    const onFocus = () => void detect();
+    window.addEventListener("focus", onFocus);
+    let unlisten: (() => void) | undefined;
+    void listen<{ tools: string[]; stage: string; line?: string }>(
+      "tool-lifecycle-progress",
+      (e) => {
+        for (const tool of e.payload.tools) {
+          patch(tool, {
+            status: e.payload.line ?? (e.payload.stage === "queued" ? "Queued…" : "Installing…"),
+          });
+        }
+      },
+    ).then((fn) => { unlisten = fn; });
+    return () => { window.removeEventListener("focus", onFocus); unlisten?.(); };
+  }, [detect, patch]);
+
+  const oneClick = async (tool: HarbourTool) => {
+    const st = states[tool.app];
+    if (st?.busy) return;
+    if (tool.app === "claude-desktop" && !st?.installed) {
+      await settingsApi.openExternal("https://claude.com/download");
+      patch(tool.app, { status: "Official installer opened in your browser — finish it, then click Set up." });
+      return;
+    }
+    patch(tool.app, { busy: true, error: null, done: false, status: st?.installed ? "Setting up LLM Harbour…" : "Installing…" });
+    try {
+      if (!st?.installed) {
+        await settingsApi.runToolLifecycleAction([tool.app], "install");
+        await detect();
+      }
+      const result = await invoke<{ status: string; message: string }>(
+        "harbour_one_click_setup", { app: tool.app },
+      );
+      if (result.status === "done") {
+        patch(tool.app, { busy: false, done: true, status: result.message });
+      } else {
+        patch(tool.app, { busy: false, status: result.message });
+        if (result.status === "manual") onSelectApp(tool.app);
+      }
+    } catch (e) {
+      patch(tool.app, {
+        busy: false,
+        error: typeof e === "string" ? e : "Install failed — see Apps page for details.",
+      });
+      void detect();
+    }
+  };
+
+  return { states, oneClick };
+}
+
 export function HarbourPanel({
   onSelectApp,
 }: {
   onSelectApp: (app: AppId) => void;
 }) {
   const [copied, setCopied] = useState<AppId | null>(null);
+  const { states, oneClick } = useOneClickTools(onSelectApp);
 
   const copySnippet = async (tool: HarbourTool) => {
     await copyText(tool.snippet);
@@ -316,32 +414,76 @@ export function HarbourPanel({
 
       <HarbourCreditSection />
 
-      <div className="mt-2 flex flex-col gap-1">
-        {TOOLS.map((tool) => (
-          <div key={tool.app} className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => onSelectApp(tool.app)}
-              title={`Open ${tool.label} — LLM Harbour preset is first`}
-              className="min-w-0 flex-1 truncate rounded-control px-1.5 py-1 text-left text-caption text-fg-1 hover:bg-subtle"
-            >
-              {tool.label}
-            </button>
-            <button
-              type="button"
-              onClick={() => void copySnippet(tool)}
-              title={`Copy ${tool.label} config snippet`}
-              aria-label={`Copy ${tool.label} config snippet`}
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-fg-2 hover:bg-subtle hover:text-fg-1"
-            >
-              {copied === tool.app ? (
-                <Check className="h-3.5 w-3.5" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
+      <div className="mt-2 flex flex-col gap-1.5">
+        {TOOLS.map((tool) => {
+          const st = states[tool.app];
+          const label = st?.busy
+            ? "Working…"
+            : st?.done
+              ? "Ready ✓"
+              : st?.installed
+                ? "Set up LLM Harbour"
+                : "Install";
+          return (
+            <div key={tool.app}>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => onSelectApp(tool.app)}
+                  title={`Open ${tool.label} — LLM Harbour preset is first`}
+                  className="min-w-0 flex-1 truncate rounded-control px-1.5 py-1 text-left text-caption text-fg-1 hover:bg-subtle"
+                >
+                  {tool.label}
+                  {st?.installed && st.version ? (
+                    <span className="text-fg-2"> · {st.version}</span>
+                  ) : null}
+                </button>
+                <button
+                  type="button"
+                  disabled={st?.busy}
+                  onClick={() => void oneClick(tool)}
+                  title={
+                    st?.installed
+                      ? `One click: apply LLM Harbour to ${tool.label}`
+                      : `One click: install ${tool.label}, then set up LLM Harbour`
+                  }
+                  className="flex shrink-0 items-center gap-1 rounded-control bg-[var(--action-bg)] px-2 py-1 text-[11px] font-semibold text-[var(--action-fg)] hover:bg-[var(--action-hover)] disabled:opacity-60"
+                >
+                  {st?.busy ? (
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                  ) : st?.installed ? (
+                    <Sparkles className="h-3 w-3" />
+                  ) : (
+                    <Download className="h-3 w-3" />
+                  )}
+                  {label}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void copySnippet(tool)}
+                  title={`Copy ${tool.label} config snippet`}
+                  aria-label={`Copy ${tool.label} config snippet`}
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-fg-2 hover:bg-subtle hover:text-fg-1"
+                >
+                  {copied === tool.app ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
+              {(st?.status || st?.error) && (
+                <div className={`px-1.5 pt-0.5 text-[11px] leading-tight ${st.error ? "text-red-500" : "text-fg-2"}`}>
+                  {st.error ?? st.status}
+                </div>
               )}
-            </button>
-          </div>
-        ))}
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-1.5 text-[11px] leading-tight text-fg-2">
+        One click installs the tool (official route), then applies LLM
+        Harbour with your saved lh_live_ key.
       </div>
 
       <button

@@ -1747,6 +1747,7 @@ pub fn run() {
             commands::harbour_login,
             commands::harbour_set_api_key,
             commands::harbour_logout,
+            commands::harbour_one_click_setup,
             // Unified MCP management (SQLite SSOT)
             commands::get_mcp_servers,
             commands::scan_unmanaged_mcp_servers,

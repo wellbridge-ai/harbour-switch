@@ -222,3 +222,105 @@ pub async fn harbour_logout() -> Result<HarbourCredit, String> {
     let _ = std::fs::remove_file(store_path());
     Ok(fetch_balance(&StoredAccount::default()).await)
 }
+
+/// One-click setup result for the Harbour panel install buttons.
+#[derive(Debug, Serialize)]
+pub struct HarbourSetupResult {
+    /// "done" | "needs_key" | "manual"
+    pub status: String,
+    pub message: String,
+}
+
+fn harbour_settings_config(app: &str, key: &str) -> Option<serde_json::Value> {
+    use serde_json::json;
+    Some(match app {
+        "claude" => json!({"env": {
+            "ANTHROPIC_BASE_URL": "https://api.llmharbour.com",
+            "ANTHROPIC_AUTH_TOKEN": key,
+            "ANTHROPIC_MODEL": "openai/gpt-6.3-astra",
+            "ANTHROPIC_DEFAULT_HAIKU_MODEL": "anthropic/claude-haiku-5-5",
+            "ANTHROPIC_DEFAULT_SONNET_MODEL": "anthropic/claude-sonnet-5-5",
+            "ANTHROPIC_DEFAULT_OPUS_MODEL": "anthropic/claude-opus-5-5",
+            "ANTHROPIC_DEFAULT_FABLE_MODEL": "anthropic/claude-fable-5-2"
+        }}),
+        "codex" => json!({
+            "auth": {"OPENAI_API_KEY": key},
+            "config": "model_provider = \"custom\"\nmodel = \"openai/gpt-6.3-astra\"\nmodel_reasoning_effort = \"high\"\n\n[model_providers.custom]\nname = \"LLM Harbour\"\nbase_url = \"https://api.llmharbour.com/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true"
+        }),
+        "gemini" => json!({"env": {
+            "GOOGLE_GEMINI_BASE_URL": "https://api.llmharbour.com/v1",
+            "GEMINI_API_KEY": key,
+            "GEMINI_MODEL": "google/gemini-3.8-flash"
+        }}),
+        "opencode" => json!({
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "LLM Harbour",
+            "options": {"baseURL": "https://api.llmharbour.com/v1", "apiKey": key},
+            "models": {"openai/gpt-6.3-astra": {"name": "GPT-6.3 Astra"}}
+        }),
+        _ => return None,
+    })
+}
+
+/// Apply the LLM Harbour provider preset for `app` using the saved
+/// lh_live_ key (never returned to the frontend, never logged):
+/// create the provider if missing, then switch to it. Existing
+/// config handling/backup is the provider service's own switch logic.
+#[tauri::command]
+pub async fn harbour_one_click_setup(
+    state: tauri::State<'_, crate::store::AppState>,
+    app: String,
+) -> Result<HarbourSetupResult, String> {
+    use std::str::FromStr;
+    let Some(key) = load().api_key else {
+        return Ok(HarbourSetupResult {
+            status: "needs_key".into(),
+            message: "Save your lh_live_ key in the credit panel first, then one-click setup applies it.".into(),
+        });
+    };
+    let Some(settings_config) = harbour_settings_config(&app, &key) else {
+        return Ok(HarbourSetupResult {
+            status: "manual".into(),
+            message: "Installed. Open the tool tab and add the LLM Harbour preset with your lh_live_ key.".into(),
+        });
+    };
+    let app_type = crate::app_config::AppType::from_str(&app)?;
+    let state = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        use crate::services::ProviderService;
+        let existing = ProviderService::list(&state, app_type.clone())
+            .map_err(|e| e.to_string())?
+            .into_values()
+            .find(|p| p.name == "LLM Harbour");
+        let id = match existing {
+            Some(p) => p.id,
+            None => {
+                let provider = crate::provider::Provider {
+                    id: format!("llm-harbour-{app}"),
+                    name: "LLM Harbour".into(),
+                    settings_config,
+                    website_url: Some("https://llmharbour.com".into()),
+                    category: Some("aggregator".into()),
+                    created_at: None,
+                    sort_index: Some(0),
+                    notes: None,
+                    meta: None,
+                    icon: Some("llmharbour".into()),
+                    icon_color: None,
+                    in_failover_queue: false,
+                };
+                let id = provider.id.clone();
+                ProviderService::add(&state, app_type.clone(), provider, true)
+                    .map_err(|e| e.to_string())?;
+                id
+            }
+        };
+        ProviderService::switch(&state, app_type, &id).map_err(|e| e.to_string())?;
+        Ok::<_, String>(HarbourSetupResult {
+            status: "done".into(),
+            message: "LLM Harbour is set up and active for this tool.".into(),
+        })
+    })
+    .await
+    .map_err(|e| format!("one-click setup task failed: {e}"))?
+}
